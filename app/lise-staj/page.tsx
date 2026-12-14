@@ -20,7 +20,7 @@ export default function LiseStaj() {
   const slim = programs.map((p) => ({ slug: p.slug, title: p.title, field: p.field, category: p.category, city: p.city, photo: p.photo, ageMin: p.ageMin, ageMax: p.ageMax, priceFrom: p.priceFrom, dates: p.dates }))
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .uhero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
         .uhero-collage{display:grid;grid-template-columns:1fr 1fr;gap:14px}
         .uhero-collage .p{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);aspect-ratio:3/2}
@@ -28,7 +28,7 @@ export default function LiseStaj() {
         .uhero-collage img{width:100%;height:100%;object-fit:cover}
         .uhero-collage .p::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,20,38,.1),rgba(10,20,38,.45))}
         .ustats{display:flex;gap:34px;margin-top:26px}
-        .ustats b{font-family:Fraunces,serif;font-size:40px;color:var(--gold);display:block;line-height:1}
+        .ustats b{font-family:var(--display);font-size:40px;color:var(--gold);display:block;line-height:1}
         .ustats span{font-size:14px;color:var(--mut)}
         .ptable{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}
         .ptable th,.ptable td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
@@ -36,15 +36,16 @@ export default function LiseStaj() {
         .ptable td:first-child{font-weight:600}.ptable td{color:var(--mut)}
         .uhero-grid h1{font-size:50px;line-height:1.05}
         @media(max-width:900px){.uhero-grid{grid-template-columns:1fr}.uhero-grid h1{font-size:30px}.ustats{gap:20px}}
-      `}</style>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      ` }} />
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <main id="icerik" tabIndex={-1}>
 
       <header style={{ padding: '60px 0 30px' }}>
         <div className="wrap">
           <div className="uhero-grid">
             <div>
               <div className="eyebrow">Lise Staj & Kariyer</div>
-              <h1 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, letterSpacing: '-.015em', margin: '16px 0 0' }}>Lise Staj Yaz Programları 2026</h1>
+              <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, letterSpacing: '-.015em', margin: '16px 0 0' }}>Lise Staj Yaz Programları 2026</h1>
               <div className="ustats">
                 <div><b>{programs.length}</b><span>Kariyer alanı</span></div>
                 <div><b>{categories.length}</b><span>Kategori</span></div>
@@ -103,7 +104,8 @@ export default function LiseStaj() {
         <p style={{ color: 'var(--mut)', fontSize: 15, lineHeight: 1.75, marginTop: 18 }}>Vize: 18 yaş altı öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir; kısa süreli programlar için genellikle Standart Ziyaretçi Vizesi yeterlidir. Başvuru, vize ve konaklama dahil tüm süreci AlazEdu ücretsiz yönetir.</p>
       </div></section>
 
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
+      </main>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
     </>
   )
 }

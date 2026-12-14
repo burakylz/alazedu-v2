@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef } from 'react'
 import Link from 'next/link'
+import useUrlList from '@/app/useUrlList'
 
 type S = { slug: string; name: string; city: string; logo: string; photo: string; priceWk: number; minAge: number | null; avgClass: string | null; cap: number | null }
 
@@ -9,6 +10,8 @@ const months = ['Eylül 2026', 'Ekim 2026', 'Kasım 2026', 'Ocak 2027', 'Şubat 
 
 export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: string[] }) {
   const [sel, setSel] = useState<string[]>([])
+  const [fo, setFo] = useState(false)
+  useUrlList('sehir', sel, setSel)
   const [q, setQ] = useState('')
   const [cityQ, setCityQ] = useState('')
   const [sort, setSort] = useState<'name' | 'price'>('name')
@@ -35,21 +38,21 @@ export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: 
       <div className="searchbar">
         <div className="sbfield">
           <label>Şehir</label>
-          <select value={bCity} onChange={(e) => setBCity(e.target.value)}>
+          <select aria-label="Şehir" value={bCity} onChange={(e) => setBCity(e.target.value)}>
             <option value="">Tüm şehirler</option>
             {cities.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div className="sbfield">
           <label>Program süresi</label>
-          <select value={bDur} onChange={(e) => setBDur(e.target.value)}>
+          <select aria-label="Program süresi" value={bDur} onChange={(e) => setBDur(e.target.value)}>
             <option value="">Süre seç</option>
             {durations.map((d) => <option key={d} value={d}>{d}</option>)}
           </select>
         </div>
         <div className="sbfield">
           <label>Başlangıç tarihi</label>
-          <select value={bDate} onChange={(e) => setBDate(e.target.value)}>
+          <select aria-label="Başlangıç tarihi" value={bDate} onChange={(e) => setBDate(e.target.value)}>
             <option value="">Tarih seç</option>
             {months.map((m) => <option key={m} value={m}>{m}</option>)}
           </select>
@@ -67,24 +70,25 @@ export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: 
       )}
 
       <div ref={resRef} className="wrap dwrap" style={{ display: 'grid', gridTemplateColumns: '262px 1fr', gap: 30, alignItems: 'start', scrollMarginTop: 84 }}>
-        <aside className="dfilter" style={{ position: 'sticky', top: 90, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 18, padding: '20px 20px 24px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--gold-soft)', color: 'var(--gold)', borderRadius: 999, padding: '6px 14px', fontSize: 13, fontWeight: 600, marginBottom: 18 }}>🇬🇧 İngiltere</div>
+        <button type="button" className="fbtn" aria-expanded={fo} onClick={() => setFo(!fo)}>Filtrele ve sırala<span aria-hidden="true">{fo ? '–' : '+'}</span></button>
+      <aside className={'dfilter' + (fo ? ' open' : '')} style={{ position: 'sticky', top: 90, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 18, padding: '20px 20px 24px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--gold-soft)', color: 'var(--gold)', borderRadius: 999, padding: '6px 14px', fontSize: 13, fontWeight: 600, marginBottom: 18 }}>İngiltere</div>
           <div className="fl">Okul ara</div>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Okul adı ara…" className="fi" />
+          <input aria-label="Okul ara" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Okul adı ara…" className="fi" />
           <div className="fl" style={{ marginTop: 18 }}>Sırala</div>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button onClick={() => setSort('name')} className={'sortb' + (sort === 'name' ? ' on' : '')}>A–Z</button>
-            <button onClick={() => setSort('price')} className={'sortb' + (sort === 'price' ? ' on' : '')}>Fiyat ↑</button>
+            <button type="button" aria-pressed={sort === 'name'} onClick={() => setSort('name')} className={'sortb' + (sort === 'name' ? ' on' : '')}>A–Z</button>
+            <button type="button" aria-pressed={sort === 'price'} onClick={() => setSort('price')} className={'sortb' + (sort === 'price' ? ' on' : '')}>Fiyat ↑</button>
           </div>
           <div className="fl" style={{ marginTop: 18 }}>Şehirler</div>
-          <input value={cityQ} onChange={(e) => setCityQ(e.target.value)} placeholder="Şehir ara…" className="fi" />
+          <input aria-label="Şehirler" value={cityQ} onChange={(e) => setCityQ(e.target.value)} placeholder="Şehir ara…" className="fi" />
           <div style={{ maxHeight: 280, overflowY: 'auto', display: 'grid', gap: 4, marginTop: 8 }}>
             {shownCities.map((c) => {
               const on = sel.includes(c)
               const n = schools.filter((s) => s.city === c).length
               return (
-                <label key={c} onClick={() => toggle(c)} style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 14, color: on ? 'var(--txt)' : 'var(--mut)', padding: '5px 0', cursor: 'pointer' }}>
-                  <span style={{ width: 18, height: 18, borderRadius: 5, border: '1px solid ' + (on ? 'var(--gold)' : 'var(--line2)'), background: on ? 'var(--gold-soft)' : 'transparent', color: 'var(--gold)', display: 'grid', placeItems: 'center', fontSize: 11 }}>{on ? '✓' : ''}</span>
+                <label key={c} className="cbl" style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 14, color: on ? 'var(--txt)' : 'var(--mut)', padding: '5px 0', cursor: 'pointer' }}>
+                <input type="checkbox" className="cbx" checked={on} onChange={() => toggle(c)} />
                   <span style={{ flex: 1 }}>{c}</span>
                   <span style={{ color: 'var(--mut2)', fontSize: 12 }}>{n}</span>
                 </label>
@@ -95,7 +99,7 @@ export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: 
         </aside>
 
         <div>
-          <div style={{ marginBottom: 20, color: 'var(--mut)', fontSize: 14 }}><b style={{ color: 'var(--txt)' }}>{filtered.length}</b> dil okulu</div>
+          <div role="status" style={{ marginBottom: 20, color: 'var(--mut)', fontSize: 14 }}><b style={{ color: 'var(--txt)' }}>{filtered.length}</b> dil okulu</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(258px,100%),1fr))', gap: 20 }}>
             {filtered.map((s) => (
               <Link key={s.slug} href={`/dil-okullari/${s.slug}`} className="scard">
@@ -117,7 +121,7 @@ export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: 
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .searchbar{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:end;background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:18px 20px;box-shadow:0 18px 40px -26px rgba(14,28,52,.4);margin-bottom:14px}
         .sbfield{display:flex;flex-direction:column;gap:7px}
         .sbfield label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
@@ -146,7 +150,7 @@ export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: 
         .scard .body{padding:11px 16px;color:var(--mut);font-size:12.5px;min-height:20px}
         @media(max-width:820px){.searchbar{grid-template-columns:1fr 1fr}.dwrap{grid-template-columns:1fr}.dfilter{position:static}}
         @media(max-width:520px){.searchbar{grid-template-columns:1fr}}
-      `}</style>
+      ` }} />
     </>
   )
 }

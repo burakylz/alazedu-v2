@@ -4,7 +4,17 @@ import { useState } from 'react'
 type Prog = { n: string; lvl: string; aw: string; f: string; d: string; ielts: string; fee: number }
 function fee(n: number) { return n > 0 ? '£' + n.toLocaleString('tr-TR') + '/yıl' : 'Bilgi için sor' }
 
-export default function DetailPrograms({ programs }: { programs: Prog[] }) {
+const SEVIYE: Record<string, string> = { ug: 'Lisans', pg: 'Yüksek Lisans', fd: 'Foundation' }
+const ALT: Record<string, string> = { ug: 'Undergraduate', pg: 'Postgraduate · MA, MSc, MBA, LLM', fd: 'Hazırlık yılı' }
+const SIRA = ['ug', 'pg', 'fd', 'Foundation', 'International Year One', "Pre-Master's", 'A-Level']
+
+export default function DetailPrograms({ programs: tum, pathway = false }: { programs: Prog[]; pathway?: boolean }) {
+  const grp = (p: Prog) => (pathway ? p.aw || 'Foundation' : p.lvl === 'Master' ? 'pg' : p.lvl === 'Foundation Year' ? 'fd' : 'ug')
+  const say: Record<string, number> = {}
+  for (const p of tum) say[grp(p)] = (say[grp(p)] || 0) + 1
+  const sekmeler = SIRA.filter((k) => say[k]).concat(Object.keys(say).filter((k) => !SIRA.includes(k)))
+  const [sekme, setSekme] = useState(sekmeler[0] || 'ug')
+  const programs = tum.filter((p) => grp(p) === sekme)
   const [q, setQ] = useState('')
   const [sel, setSel] = useState('')
   const [open, setOpen] = useState<Record<string, boolean>>({})
@@ -24,10 +34,21 @@ export default function DetailPrograms({ programs }: { programs: Prog[] }) {
   const toggle = (fn: string) => setOpen((o) => ({ ...o, [fn]: !o[fn] }))
   const isOpen = (fn: string) => searching || sel === fn || open[fn]
 
+  const sec = (k: string) => { setSekme(k); setSel(''); setOpen({}) }
   return (
     <div>
+      {sekmeler.length > 1 && (
+        <div className="lvtabs" role="tablist" aria-label="Program seviyesi">
+          {sekmeler.map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={sekme === k} className={'lvtab' + (sekme === k ? ' on' : '')} onClick={() => sec(k)}>
+              <span className="t">{SEVIYE[k] || k} <span className="n">{say[k]}</span></span>
+              {ALT[k] && <span className="s">{ALT[k]}</span>}
+            </button>
+          ))}
+        </div>
+      )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 16 }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Bölüm ara… (ör. Hukuk, Computer Science, Business)" style={{ flex: 1, minWidth: 280, height: 46, background: 'rgba(14,28,52,.05)', border: '1px solid var(--line2)', borderRadius: 12, color: 'var(--txt)', padding: '0 16px', fontSize: 15, fontFamily: 'inherit' }} />
+        <input aria-label="Bölüm ara" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Bölüm ara… (ör. Hukuk, Computer Science, Business)" style={{ flex: 1, minWidth: 280, height: 46, background: 'rgba(14,28,52,.05)', border: '1px solid var(--line2)', borderRadius: 12, color: 'var(--txt)', padding: '0 16px', fontSize: 15, fontFamily: 'inherit' }} />
         <span style={{ color: 'var(--mut)', fontSize: 14 }}><b style={{ color: 'var(--txt)' }}>{list.length}</b> program · {fieldChips.length} alan</span>
       </div>
 
@@ -46,7 +67,7 @@ export default function DetailPrograms({ programs }: { programs: Prog[] }) {
         const opened = isOpen(fn)
         return (
           <div key={fn} style={{ marginBottom: 12, border: '1px solid var(--line)', borderRadius: 12, overflow: 'hidden' }}>
-            <button onClick={() => toggle(fn)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, background: 'var(--card)', border: 'none', padding: '15px 18px', cursor: 'pointer', textAlign: 'left' }}>
+            <button type="button" aria-expanded={!!opened} onClick={() => toggle(fn)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, background: 'var(--card)', border: 'none', padding: '15px 18px', cursor: 'pointer', textAlign: 'left' }}>
               <span style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--gold)', letterSpacing: '.04em' }}>{fn} <span style={{ color: 'var(--mut2)', fontWeight: 400 }}>· {fields[fn].length} program</span></span>
               <span style={{ color: 'var(--mut)', fontSize: 18, transform: opened ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }}>⌄</span>
             </button>
@@ -68,11 +89,11 @@ export default function DetailPrograms({ programs }: { programs: Prog[] }) {
       })}
       {list.length === 0 && <p style={{ color: 'var(--mut2)', padding: '30px 0', textAlign: 'center' }}>Bu aramayla program bulunamadı.</p>}
 
-      <style>{`
-        .pchip{background:rgba(14,28,52,.05);border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;font-family:inherit;transition:all .15s}
+      <style dangerouslySetInnerHTML={{ __html: `
+        .pchip{background:rgba(14,28,52,.05);border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:13px;font-weight:600;padding:7px 14px;cursor:pointer;font-family:inherit;transition:color .15s,border-color .15s,background-color .15s}
         .pchip:hover{border-color:var(--line2);color:var(--txt)}
         .pchip.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
-      `}</style>
+      ` }} />
     </div>
   )
 }

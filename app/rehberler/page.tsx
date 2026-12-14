@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { guides } from './guides'
 
 export const metadata: Metadata = {
-  title: 'Rehberler & Bilgilendirme — AlazEdu',
+  title: 'Rehberler & Bilgilendirme',
   description: 'İngiltere’de eğitim için başvuru süreci, gerekli belgeler, öğrenci vizesi ve 28 gün kuralı, IELTS ve dil şartları hakkında adım adım rehberler.',
   alternates: { canonical: 'https://www.alazedu.com/rehberler' },
 }
@@ -14,12 +14,13 @@ const nav = fs.readFileSync(path.join(process.cwd(), 'app', 'partials.html'), 'u
 export default function Rehberler() {
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <main id="icerik" tabIndex={-1}>
       <section className="sec" style={{ paddingTop: 56 }}>
         <div className="wrap">
           <div className="head reveal" style={{ marginBottom: 8 }}>
             <div className="eyebrow">Bilgi Merkezi</div>
-            <h2>Rehberler & bilgilendirme</h2>
+            <h1 className="h2">Rehberler & bilgilendirme</h1>
             <p>Başvuru, belgeler ve vize sürecinde bilmen gereken her şey — adım adım, sade bir dille.</p>
           </div>
           <div className="progs" style={{ marginTop: 30 }}>
@@ -34,7 +35,8 @@ export default function Rehberler() {
           </div>
         </div>
       </section>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
+      </main>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
     </>
   )
 }

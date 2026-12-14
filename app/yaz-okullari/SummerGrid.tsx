@@ -1,11 +1,14 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import useUrlList from '@/app/useUrlList'
 
 type S = { slug: string; name: string; provider: string; city: string; photo: string; ageMin: number | null; ageMax: number | null; priceFrom: number; dates: string; src: string }
 
 export default function SummerGrid({ schools, cities }: { schools: S[]; cities: string[] }) {
   const [sel, setSel] = useState<string[]>([])
+  const [fo, setFo] = useState(false)
+  useUrlList('sehir', sel, setSel)
   const [q, setQ] = useState('')
   const [cityQ, setCityQ] = useState('')
   const [age, setAge] = useState('')
@@ -24,26 +27,27 @@ export default function SummerGrid({ schools, cities }: { schools: S[]; cities: 
   const shownCities = cities.filter((c) => c.toLowerCase().includes(cityQ.toLowerCase()))
   return (
     <div className="wrap dwrap" style={{ display: 'grid', gridTemplateColumns: '262px 1fr', gap: 30, alignItems: 'start' }}>
-      <aside className="dfilter" style={{ position: 'sticky', top: 90, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 18, padding: '20px 20px 24px' }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--gold-soft)', color: 'var(--gold)', borderRadius: 999, padding: '6px 14px', fontSize: 13, fontWeight: 600, marginBottom: 18 }}>🇬🇧 İngiltere</div>
+      <button type="button" className="fbtn" aria-expanded={fo} onClick={() => setFo(!fo)}>Filtrele ve sırala<span aria-hidden="true">{fo ? '–' : '+'}</span></button>
+      <aside className={'dfilter' + (fo ? ' open' : '')} style={{ position: 'sticky', top: 90, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 18, padding: '20px 20px 24px' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'var(--gold-soft)', color: 'var(--gold)', borderRadius: 999, padding: '6px 14px', fontSize: 13, fontWeight: 600, marginBottom: 18 }}>İngiltere</div>
         <div className="fl">Kamp / sağlayıcı ara</div>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ör. Bucksmore, Eton, futbol…" className="fi" />
+        <input aria-label="Kamp / sağlayıcı ara" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ör. Bucksmore, Eton, futbol…" className="fi" />
         <div className="fl" style={{ marginTop: 18 }}>Çocuğun yaşı</div>
-        <input value={age} onChange={(e) => setAge(e.target.value)} inputMode="numeric" placeholder="ör. 14" className="fi" />
+        <input aria-label="Çocuğun yaşı" value={age} onChange={(e) => setAge(e.target.value)} inputMode="numeric" placeholder="ör. 14" className="fi" />
         <div className="fl" style={{ marginTop: 18 }}>Sırala</div>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button onClick={() => setSort('name')} className={'sortb' + (sort === 'name' ? ' on' : '')}>A–Z</button>
-          <button onClick={() => setSort('price')} className={'sortb' + (sort === 'price' ? ' on' : '')}>Fiyat ↑</button>
+          <button type="button" aria-pressed={sort === 'name'} onClick={() => setSort('name')} className={'sortb' + (sort === 'name' ? ' on' : '')}>A–Z</button>
+          <button type="button" aria-pressed={sort === 'price'} onClick={() => setSort('price')} className={'sortb' + (sort === 'price' ? ' on' : '')}>Fiyat ↑</button>
         </div>
         <div className="fl" style={{ marginTop: 18 }}>Şehirler</div>
-        <input value={cityQ} onChange={(e) => setCityQ(e.target.value)} placeholder="Şehir ara…" className="fi" />
+        <input aria-label="Şehirler" value={cityQ} onChange={(e) => setCityQ(e.target.value)} placeholder="Şehir ara…" className="fi" />
         <div style={{ maxHeight: 260, overflowY: 'auto', display: 'grid', gap: 4, marginTop: 8 }}>
           {shownCities.map((c) => {
             const on = sel.includes(c)
             const n = schools.filter((s) => s.city === c).length
             return (
-              <label key={c} onClick={() => toggle(c)} style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 14, color: on ? 'var(--txt)' : 'var(--mut)', padding: '5px 0', cursor: 'pointer' }}>
-                <span style={{ width: 18, height: 18, borderRadius: 5, border: '1px solid ' + (on ? 'var(--gold)' : 'var(--line2)'), background: on ? 'var(--gold-soft)' : 'transparent', color: 'var(--gold)', display: 'grid', placeItems: 'center', fontSize: 11 }}>{on ? '✓' : ''}</span>
+              <label key={c} className="cbl" style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 14, color: on ? 'var(--txt)' : 'var(--mut)', padding: '5px 0', cursor: 'pointer' }}>
+                <input type="checkbox" className="cbx" checked={on} onChange={() => toggle(c)} />
                 <span style={{ flex: 1 }}>{c}</span>
                 <span style={{ color: 'var(--mut2)', fontSize: 12 }}>{n}</span>
               </label>
@@ -54,7 +58,7 @@ export default function SummerGrid({ schools, cities }: { schools: S[]; cities: 
       </aside>
 
       <div>
-        <div style={{ marginBottom: 20, color: 'var(--mut)', fontSize: 14 }}><b style={{ color: 'var(--txt)' }}>{filtered.length}</b> yaz okulu / kamp{age && !isNaN(ageN) ? ` · ${ageN} yaş için` : ''}</div>
+        <div role="status" style={{ marginBottom: 20, color: 'var(--mut)', fontSize: 14 }}><b style={{ color: 'var(--txt)' }}>{filtered.length}</b> yaz okulu / kamp{age && !isNaN(ageN) ? ` · ${ageN} yaş için` : ''}</div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(min(258px,100%),1fr))', gap: 20 }}>
           {filtered.map((s) => (
             <Link key={s.slug} href={`/yaz-okullari/${s.slug}`} className="scard">
@@ -74,7 +78,7 @@ export default function SummerGrid({ schools, cities }: { schools: S[]; cities: 
         {filtered.length === 0 && <p style={{ color: 'var(--mut2)', padding: '40px 0', textAlign: 'center' }}>Bu filtreyle kamp bulunamadı.</p>}
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .fl{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mut2);text-transform:uppercase;margin-bottom:8px}
         .fi{width:100%;height:40px;background:rgba(14,28,52,.05);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:0 12px;font-size:14px;font-family:inherit}
         .fi::placeholder{color:var(--mut2)}
@@ -92,7 +96,7 @@ export default function SummerGrid({ schools, cities }: { schools: S[]; cities: 
         .scard .ph .ag{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.92);color:#0a1426;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px}
         .scard .body{padding:11px 16px;color:var(--mut);font-size:12.5px;min-height:20px}
         @media(max-width:820px){.dwrap{grid-template-columns:1fr}.dfilter{position:static}}
-      `}</style>
+      ` }} />
     </div>
   )
 }

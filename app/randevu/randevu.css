@@ -1,0 +1,9 @@
+/* Cal.com randevu takvimi */
+.calkutu{position:relative;margin-top:30px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#fff}
+.calkutu iframe{position:relative;z-index:1;display:block;width:100%;height:720px;border:0;background:transparent}
+/* Takvim gelene kadar iframe'in arkasında görünür; takvim yüklenince üstünü kapatır. */
+.calyuk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:140px;gap:14px;color:var(--mut);font-size:15px}
+.calyuk::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--gold);animation:caldon .8s linear infinite}
+@keyframes caldon{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.calyuk::before{animation-duration:2.4s}}
+@media (max-width:760px){.calkutu iframe{height:1050px}}

@@ -3,7 +3,9 @@ import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { JsonLd, yol } from '../../lib/schema'
 import data from '../languageschools.json'
+import Ic from '@/app/Ic'
 
 type Prog = { n: string; ders: number; saat: string }
 type School = {
@@ -29,8 +31,9 @@ function est(wk: number) {
 
 export function generateStaticParams() { return schools.map((s) => ({ slug: s.slug })) }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const s = schools.find((x) => x.slug === params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const s = schools.find((x) => x.slug === slug)
   if (!s) return { title: 'Dil Okulu Bulunamadı' }
   return {
     title: `${s.name} — ${s.city} Dil Okulu, 2026 Fiyatları ve Kurslar`,
@@ -46,8 +49,9 @@ const defaultCourses: Prog[] = [
   { n: 'İş İngilizcesi', ders: 30, saat: '22.5' },
 ]
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const s = schools.find((x) => x.slug === params.slug)
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const s = schools.find((x) => x.slug === slug)
   if (!s) notFound()
   const ini = s.name.replace(/[^A-Za-zÇĞİÖŞÜ ]/g, '').trim().split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
   const courses = s.prog.length ? s.prog : defaultCourses
@@ -65,31 +69,33 @@ export default function Page({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
-      <header style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid var(--line)' }}>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <main id="icerik" tabIndex={-1}>
+      <JsonLd data={yol([['Dil Okulları', '/dil-okullari'], [s.name, `/dil-okullari/${s.slug}`]])} />
+      <header className="dark-hero" style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid var(--line)' }}>
         {s.photo && <img src={s.photo} alt={`${s.city}, İngiltere`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top,rgba(6,11,22,.96),rgba(6,11,22,.72) 55%,rgba(6,11,22,.55))' }} />
-        <div className="wrap" style={{ position: 'relative', zIndex: 2, padding: '40px 0 38px' }}>
+        <div className="wrap" style={{ position: 'relative', zIndex: 2, paddingTop: 40, paddingBottom: 38 }}>
           <div style={{ color: 'rgba(255,255,255,.7)', fontSize: 13, marginBottom: 22 }}>
             <Link href="/" style={{ color: 'rgba(255,255,255,.8)' }}>Ana Sayfa</Link> <span style={{ color: 'var(--gold)' }}>›</span> <Link href="/dil-okullari" style={{ color: 'rgba(255,255,255,.8)' }}>Dil Okulları</Link> <span style={{ color: 'var(--gold)' }}>›</span> {s.name}
           </div>
           <div style={{ display: 'flex', gap: 22, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ width: 86, height: 86, borderRadius: 16, background: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0, padding: 14, boxShadow: '0 6px 24px rgba(0,0,0,.3)' }}>
-              {s.logo ? <img src={s.logo} alt={s.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} /> : <span style={{ fontFamily: 'Fraunces,serif', fontSize: 26, fontWeight: 600, color: '#0a1426' }}>{ini}</span>}
+              {s.logo ? <img src={s.logo} alt={s.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} /> : <span style={{ fontFamily: 'var(--display)', fontSize: 26, fontWeight: 600, color: '#0a1426' }}>{ini}</span>}
             </div>
             <div>
-              <h1 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, fontSize: 42, lineHeight: 1.06, letterSpacing: '-.01em', color: '#fff' }}>{s.name}</h1>
+              <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 42, lineHeight: 1.06, letterSpacing: '-.01em', color: '#fff' }}>{s.name}</h1>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 12, color: 'rgba(255,255,255,.85)', fontSize: 15 }}>
-                <span>📍 {s.city}, İngiltere</span>
-                {s.minAge && <span>🎂 Min <b style={{ color: '#fff' }}>{s.minAge}</b> yaş</span>}
-                {s.avgClass && <span>👥 Sınıf <b style={{ color: '#fff' }}>{s.avgClass}</b></span>}
-                <span>💷 <b style={{ color: 'var(--gold)' }}>£{s.priceWk}</b>/hafta'dan</span>
+                <span><Ic n="pin" /> {s.city}, İngiltere</span>
+                {s.minAge && <span><Ic n="user" /> Min <b style={{ color: '#fff' }}>{s.minAge}</b> yaş</span>}
+                {s.avgClass && <span><Ic n="users" /> Sınıf <b style={{ color: '#fff' }}>{s.avgClass}</b></span>}
+                <span><Ic n="pound" /> <b style={{ color: 'var(--gold)' }}>£{s.priceWk}</b>/hafta'dan</span>
               </div>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 14, marginTop: 26 }}>
-            <button className="btn-gold">Ücretsiz Danışmanlık Al</button>
-            <Link href="/dil-okullari"><button className="btn-ghost" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.35)' }}>← Tüm Dil Okulları</button></Link>
+            <Link href={`/iletisim?konu=dil-okulu&okul=${encodeURIComponent(s.name)}`} className="btn-gold">Ücretsiz Danışmanlık Al</Link>
+            <Link href="/dil-okullari" className="btn-ghost on-dark">← Tüm Dil Okulları</Link>
           </div>
         </div>
       </header>
@@ -125,12 +131,11 @@ export default function Page({ params }: { params: { slug: string } }) {
         <h2 style={{ marginBottom: 20 }}>Sunulan programlar</h2>
         <div style={{ display: 'grid', gap: 10 }}>
           {courses.map((c, i) => (
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 16, alignItems: 'center', background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 12, padding: '15px 18px' }}>
+            <div key={i} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 12, padding: '15px 18px' }}>
               <div>
                 <div style={{ fontWeight: 600, fontSize: 16 }}>{c.n}</div>
-                <div style={{ color: 'var(--mut2)', fontSize: 13, marginTop: 3 }}>Haftalık {c.ders} ders · {c.saat} saat</div>
+                {c.ders > 0 && <div style={{ color: 'var(--mut2)', fontSize: 13, marginTop: 3 }}>Haftalık {c.ders} ders{c.saat ? ` · ${c.saat} saat` : ''}</div>}
               </div>
-              <div style={{ color: 'var(--gold)', fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap' }}>£{s.priceWk}/hafta'dan</div>
             </div>
           ))}
         </div>
@@ -144,7 +149,7 @@ export default function Page({ params }: { params: { slug: string } }) {
           {[['4 Hafta', pr[0]], ['12 Hafta', pr[1]], ['24 Hafta', pr[2]]].map(([k, v]) => (
             <div key={k} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, padding: '18px 16px', textAlign: 'center' }}>
               <div style={{ color: 'var(--mut2)', fontSize: 12.5, letterSpacing: '.06em', textTransform: 'uppercase' }}>{k}</div>
-              <div style={{ fontFamily: 'Fraunces,serif', fontSize: 22, color: 'var(--gold)', marginTop: 8 }}>£{v}</div>
+              <div style={{ fontFamily: 'var(--display)', fontSize: 22, color: 'var(--gold)', marginTop: 8 }}>£{v}</div>
             </div>
           ))}
         </div>
@@ -161,7 +166,8 @@ export default function Page({ params }: { params: { slug: string } }) {
         </div>
       </div></section>
 
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
+      </main>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
     </>
   )
 }

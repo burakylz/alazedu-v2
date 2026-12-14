@@ -3,7 +3,9 @@ import fs from 'fs'
 import path from 'path'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { JsonLd, yol } from '../../lib/schema'
 import data from '../internships.json'
+import Ic from '@/app/Ic'
 
 type P = {
   slug: string; title: string; field: string; category: string; provider: string; city: string; venue: string
@@ -15,8 +17,9 @@ const nav = fs.readFileSync(path.join(process.cwd(), 'app', 'partials.html'), 'u
 
 export function generateStaticParams() { return programs.map((p) => ({ slug: p.slug })) }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const p = programs.find((x) => x.slug === params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const p = programs.find((x) => x.slug === slug)
   if (!p) return { title: 'Program Bulunamadı' }
   return {
     title: `${p.title} — Londra Lise Kariyer Programı 2026 (15–18 yaş)`,
@@ -25,8 +28,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const p = programs.find((x) => x.slug === params.slug)
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const p = programs.find((x) => x.slug === slug)
   if (!p) notFound()
   const facts: [string, string][] = [
     ['Sağlayıcı', p.provider],
@@ -38,25 +42,27 @@ export default function Page({ params }: { params: { slug: string } }) {
   ]
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
-      <header style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid var(--line)' }}>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <main id="icerik" tabIndex={-1}>
+      <JsonLd data={yol([['Lise Staj', '/lise-staj'], [p.title, `/lise-staj/${p.slug}`]])} />
+      <header className="dark-hero" style={{ position: 'relative', overflow: 'hidden', borderBottom: '1px solid var(--line)' }}>
         {p.photo && <img src={p.photo} alt={p.city} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top,rgba(6,11,22,.96),rgba(6,11,22,.72) 55%,rgba(6,11,22,.55))' }} />
-        <div className="wrap" style={{ position: 'relative', zIndex: 2, padding: '46px 0 40px' }}>
+        <div className="wrap" style={{ position: 'relative', zIndex: 2, paddingTop: 46, paddingBottom: 40 }}>
           <div style={{ color: 'rgba(255,255,255,.7)', fontSize: 13, marginBottom: 18 }}>
             <Link href="/" style={{ color: 'rgba(255,255,255,.8)' }}>Ana Sayfa</Link> <span style={{ color: 'var(--gold)' }}>›</span> <Link href="/lise-staj" style={{ color: 'rgba(255,255,255,.8)' }}>Lise Staj</Link> <span style={{ color: 'var(--gold)' }}>›</span> {p.field}
           </div>
           <div style={{ display: 'inline-block', background: 'rgba(255,255,255,.92)', color: '#0a1426', fontSize: 11.5, fontWeight: 700, padding: '5px 11px', borderRadius: 8 }}>{p.category}</div>
-          <h1 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, fontSize: 42, lineHeight: 1.06, letterSpacing: '-.01em', color: '#fff', marginTop: 12, maxWidth: 780 }}>{p.title}</h1>
+          <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 42, lineHeight: 1.06, letterSpacing: '-.01em', color: '#fff', marginTop: 12, maxWidth: 780 }}>{p.title}</h1>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 14, color: 'rgba(255,255,255,.85)', fontSize: 15 }}>
-            <span>📍 {p.city}, {p.venue}</span>
-            <span>🎂 <b style={{ color: '#fff' }}>{p.ageMin}–{p.ageMax}</b> yaş</span>
-            <span>📅 {p.dates}</span>
-            <span>💷 <b style={{ color: 'var(--gold)' }}>£{p.priceFrom.toLocaleString('tr-TR')}</b>'ten</span>
+            <span><Ic n="pin" /> {p.city}, {p.venue}</span>
+            <span><Ic n="user" /> <b style={{ color: '#fff' }}>{p.ageMin}–{p.ageMax}</b> yaş</span>
+            <span><Ic n="cal" /> {p.dates}</span>
+            <span><Ic n="pound" /> <b style={{ color: 'var(--gold)' }}>£{p.priceFrom.toLocaleString('tr-TR')}</b>'ten</span>
           </div>
           <div style={{ display: 'flex', gap: 14, marginTop: 26 }}>
-            <button className="btn-gold">Ücretsiz Danışmanlık Al</button>
-            <Link href="/lise-staj"><button className="btn-ghost" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.35)' }}>← Tüm Programlar</button></Link>
+            <Link href={`/iletisim?konu=lise-staj&okul=${encodeURIComponent(p.title)}`} className="btn-gold">Ücretsiz Danışmanlık Al</Link>
+            <Link href="/lise-staj" className="btn-ghost on-dark">← Tüm Programlar</Link>
           </div>
         </div>
       </header>
@@ -106,7 +112,8 @@ export default function Page({ params }: { params: { slug: string } }) {
         <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 14 }}>Program içeriği sağlayıcı (InvestIN) verilerine dayanır; kesin müfredat ve tarihler için ücretsiz danışmanlık al. 18 yaş altı için ebeveyn muvafakati gerekir.</p>
       </div></section>
 
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
+      </main>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
     </>
   )
 }

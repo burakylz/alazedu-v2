@@ -3,6 +3,7 @@ import path from 'path'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { guides, guideMap } from './guides'
+import { JsonLd, yol, makale } from '../lib/schema'
 
 const nav = fs.readFileSync(path.join(process.cwd(), 'app', 'partials.html'), 'utf8')
 
@@ -13,18 +14,21 @@ export default function GuideView({ slug }: { slug: string }) {
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <main id="icerik" tabIndex={-1}>
+      <JsonLd data={yol([['Rehberler', '/rehberler'], [g.title, `/rehberler/${g.slug}`]])} />
+      <JsonLd data={makale({ baslik: g.title, aciklama: g.desc, yol: `/rehberler/${g.slug}` })} />
       <section className="sec" style={{ paddingTop: 48, paddingBottom: 40 }}>
         <div className="wrap" style={{ maxWidth: 820 }}>
           <Link href="/rehberler" style={{ color: 'var(--gold)', fontSize: 14, fontWeight: 600, textDecoration: 'none' }}>← Tüm rehberler</Link>
           <div className="eyebrow" style={{ marginTop: 18 }}>{g.k} · {g.read} okuma</div>
-          <h1 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, fontSize: 42, lineHeight: 1.1, letterSpacing: '-.015em', margin: '12px 0 16px' }}>{g.title}</h1>
+          <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 42, lineHeight: 1.1, letterSpacing: '-.015em', margin: '12px 0 16px' }}>{g.title}</h1>
           <p style={{ color: 'var(--mut)', fontSize: 18, lineHeight: 1.75 }}>{g.intro}</p>
 
           <div style={{ marginTop: 36, display: 'grid', gap: 26 }}>
             {g.sections.map((s, i) => (
               <div key={i} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 16, padding: '24px 26px' }}>
-                <h2 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, fontSize: 22, marginBottom: s.p || s.list ? 12 : 0 }}>{s.h}</h2>
+                <h2 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 22, marginBottom: s.p || s.list ? 12 : 0 }}>{s.h}</h2>
                 {s.p && <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.75 }}>{s.p}</p>}
                 {s.list && (
                   <ul style={{ margin: s.p ? '14px 0 0' : 0, paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
@@ -44,9 +48,9 @@ export default function GuideView({ slug }: { slug: string }) {
           </div>
 
           <div style={{ marginTop: 40, background: 'var(--card2)', border: '1px solid var(--line)', borderRadius: 18, padding: '28px 30px', textAlign: 'center' }}>
-            <h3 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, fontSize: 24, marginBottom: 8 }}>Süreci birlikte yürütelim</h3>
+            <h3 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 24, marginBottom: 8 }}>Süreci birlikte yürütelim</h3>
             <p style={{ color: 'var(--mut)', fontSize: 16, maxWidth: 520, margin: '0 auto 18px' }}>Sana özel yol haritası için ücretsiz danışmanlık al; her adımda yanındayız.</p>
-            <Link href="/iletisim"><button className="btn-gold">Ücretsiz Danışmanlık Al</button></Link>
+            <Link href="/iletisim" className="btn-gold">Ücretsiz Danışmanlık Al</Link>
           </div>
 
           <div style={{ marginTop: 44 }}>
@@ -62,7 +66,8 @@ export default function GuideView({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
+      </main>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
     </>
   )
 }
@@ -71,7 +76,7 @@ export function guideMetadata(slug: string) {
   const g = guideMap[slug]
   if (!g) return { title: 'Rehber — AlazEdu' }
   return {
-    title: `${g.title} — AlazEdu Rehberi`,
+    title: `${g.title} — Rehber`,
     description: g.desc,
     alternates: { canonical: `https://www.alazedu.com/rehberler/${g.slug}` },
   }

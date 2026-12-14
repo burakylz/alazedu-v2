@@ -26,7 +26,7 @@ export default function DilOkullari() {
   const slim = schools.map((s) => ({ slug: s.slug, name: s.name, city: s.city, logo: s.logo, photo: s.photo, priceWk: s.priceWk, minAge: s.minAge, avgClass: s.avgClass, cap: s.cap }))
   return (
     <>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .uhero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
         .uhero-collage{display:grid;grid-template-columns:5fr 3fr;grid-template-rows:1fr 1fr;gap:14px;height:400px}
         .uhero-collage .p{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2)}
@@ -34,7 +34,7 @@ export default function DilOkullari() {
         .uhero-collage img{width:100%;height:100%;object-fit:cover}
         .uhero-collage .p::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,20,38,.1),rgba(10,20,38,.45))}
         .ustats{display:flex;gap:34px;margin-top:26px}
-        .ustats b{font-family:Fraunces,serif;font-size:40px;color:var(--gold);display:block;line-height:1}
+        .ustats b{font-family:var(--display);font-size:40px;color:var(--gold);display:block;line-height:1}
         .ustats span{font-size:14px;color:var(--mut)}
         .ptable{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}
         .ptable th,.ptable td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
@@ -44,15 +44,16 @@ export default function DilOkullari() {
         .uhero-grid h1{font-size:54px;line-height:1.04}
         .infogrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
         @media(max-width:900px){.uhero-grid{grid-template-columns:1fr}.uhero-grid h1{font-size:31px}.uhero-collage{height:300px}.ustats{gap:22px}.infogrid{grid-template-columns:1fr}}
-      `}</style>
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      ` }} />
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[0] }} />
+      <main id="icerik" tabIndex={-1}>
 
       <header style={{ padding: '60px 0 30px' }}>
         <div className="wrap">
           <div className="uhero-grid">
             <div>
               <div className="eyebrow">Dil Okulları</div>
-              <h1 style={{ fontFamily: 'Fraunces,serif', fontWeight: 600, letterSpacing: '-.015em', margin: '16px 0 0' }}>İngiltere Dil Okulları</h1>
+              <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, letterSpacing: '-.015em', margin: '16px 0 0' }}>İngiltere Dil Okulları</h1>
               <div className="ustats">
                 <div><b>{schools.length}</b><span>Okul</span></div>
                 <div><b>{cities.length}</b><span>Şehir</span></div>
@@ -133,11 +134,12 @@ export default function DilOkullari() {
           <details><summary>İngiltere'nin öne çıkan dil okulları hangileri?<span className="pl">+</span></summary><div className="a">British Council akreditasyonlu, uluslararası öğrencilerin sık tercih ettiği kurumlardan bazıları: Kaplan International, EC English, St Giles, Stafford House, LSI, Kings Education ve English Path. Yukarıdaki listeden şehir ve bütçene göre filtreleyerek sana en uygun okulu seçebilir, kararsız kaldığın noktada danışmanlık alabilirsin.</div></details>
         </div>
         <div style={{ textAlign: 'center', marginTop: 34 }}>
-          <a href="/iletisim?konu=dil-okulu"><button className="btn-gold">Dil okulu için danışmanlık al</button></a>
+          <a href="/iletisim?konu=dil-okulu" className="btn-gold">Dil okulu için danışmanlık al</a>
         </div>
       </div></section>
 
-      <div dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
+      </main>
+      <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />
     </>
   )
 }
