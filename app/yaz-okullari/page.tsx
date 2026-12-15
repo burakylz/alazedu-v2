@@ -6,7 +6,7 @@ import SummerGrid from './SummerGrid'
 
 export const metadata: Metadata = {
   title: 'İngiltere Yaz Okulları 2027 — Kamplar, Yaş Grupları ve Fiyatlar',
-  description: "İngiltere'de 2027 yaz okulları ve yaz kampları; yaşa, şehre ve bütçeye göre filtrele. Dil + aktivite, futbol, STEM, sanat ve liderlik kampları. AlazEdu ile ücretsiz danışmanlık.",
+  description: "İngiltere'de 2027 yaz okulları ve yaz kampları; yaşa, şehre ve bütçeye göre filtrele. Dil + aktivite, futbol, STEM, sanat ve liderlik kampları. AlazEdu ile danışmanlık.",
   alternates: { canonical: 'https://www.alazedu.com/yaz-okullari' },
 }
 
@@ -83,7 +83,7 @@ export default function YazOkullari() {
           <div className="w"><b>Havalimanı transferi</b><span>Çoğu pakette dahil; öğrenci geldiğinde doğrudan okula ulaştırılır. Katılım belgesi verilir.</span></div>
         </div>
         <p style={{ color: 'var(--mut)', fontSize: 15, lineHeight: 1.75, marginTop: 18 }}>
-          Vize: 6 aya kadar yaz programları için genellikle <b style={{ color: 'var(--txt)' }}>Standart Ziyaretçi Vizesi</b> yeterlidir; reşit olmayan öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir. Kamp seçimi, kayıt ve transferi AlazEdu ücretsiz yönetir; vize belgelerinde de yanında olur.
+          Vize: 6 aya kadar yaz programları için genellikle <b style={{ color: 'var(--txt)' }}>Standart Ziyaretçi Vizesi</b> yeterlidir; reşit olmayan öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir. Kamp seçimi, kayıt ve transferi AlazEdu yönetir; vize belgelerinde de yanında olur.
         </p>
         <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 12 }}>Tarihler 2027 sezonu içindir; 2027 fiyatını henüz yayımlamayan sağlayıcılarda son yayımlanan 2026 fiyatları gösterilir ve değişebilir; kesin tutar için danışmanlık al. Şehir görselleri: Wikimedia Commons; yazar ve lisanslar <a href="/gorsel-kaynaklari" style={{ textDecoration: 'underline' }}>Görsel kaynakları</a> sayfasında.</p>
       </div></section>

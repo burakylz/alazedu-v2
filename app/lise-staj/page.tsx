@@ -6,7 +6,7 @@ import InternGrid from './InternGrid'
 
 export const metadata: Metadata = {
   title: 'Lise Staj & Yaz Kariyer Programları 2026 — Londra (InvestIN)',
-  description: "Lise öğrencileri için Londra'da meslek deneyimi programları: tıp, hukuk, mühendislik, yatırım bankacılığı, yazılım ve daha fazlası. 15–18 yaş, UCL Kampüsü. AlazEdu ile ücretsiz danışmanlık.",
+  description: "Lise öğrencileri için Londra'da meslek deneyimi programları: tıp, hukuk, mühendislik, yatırım bankacılığı, yazılım ve daha fazlası. 15–18 yaş, UCL Kampüsü. AlazEdu ile danışmanlık.",
   alternates: { canonical: 'https://www.alazedu.com/lise-staj' },
 }
 
@@ -89,7 +89,7 @@ export default function LiseStaj() {
             </tbody>
           </table>
         </div>
-        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 10 }}>Fiyatlar 2026 sezonu içindir; kesin tutar, tarih ve müsaitlik için ücretsiz danışmanlık al.</p>
+        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 10 }}>Fiyatlar 2026 sezonu içindir; kesin tutar, tarih ve müsaitlik için danışmanlık al.</p>
       </div></section>
 
       <section className="sec" style={{ paddingTop: 0 }}><div className="wrap" style={{ maxWidth: 920, margin: '0 auto' }}>
@@ -101,7 +101,7 @@ export default function LiseStaj() {
           <div className="w"><b>Sertifika & referans</b><span>Kişiye özel tamamlama sertifikası ve sektörel referans mektubu.</span></div>
           <div className="w"><b>UCAS avantajı</b><span>2 haftalık seçeneklerde Level 3 yeterlilik ve UCAS puanı; üniversite başvurusunda güçlü dosya.</span></div>
         </div>
-        <p style={{ color: 'var(--mut)', fontSize: 15, lineHeight: 1.75, marginTop: 18 }}>Vize: 18 yaş altı öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir; kısa süreli programlar için genellikle Standart Ziyaretçi Vizesi yeterlidir. Başvuru ve konaklamayı AlazEdu ücretsiz yönetir; vize belgelerinde de yanında olur.</p>
+        <p style={{ color: 'var(--mut)', fontSize: 15, lineHeight: 1.75, marginTop: 18 }}>Vize: 18 yaş altı öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir; kısa süreli programlar için genellikle Standart Ziyaretçi Vizesi yeterlidir. Başvuru ve konaklamayı AlazEdu yönetir; vize belgelerinde de yanında olur.</p>
       </div></section>
 
       </main>

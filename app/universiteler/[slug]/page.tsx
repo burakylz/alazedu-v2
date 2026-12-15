@@ -134,7 +134,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="eyebrow" style={{ marginBottom: 8 }}>Programlar</div>
         <h2 style={{ marginBottom: 24 }}>Bölümler & ücretler</h2>
         <DetailPrograms programs={u.programs} pathway={u.tip === 'pathway'} />
-        <p style={{ color: 'var(--mut2)', fontSize: 13, marginTop: 8 }}>Ücretler 2026 girişi uluslararası öğrenci tahminleridir; kesin tutar ve şartlar için ücretsiz danışmanlık al.</p>
+        <p style={{ color: 'var(--mut2)', fontSize: 13, marginTop: 8 }}>Ücretler 2026 girişi uluslararası öğrenci tahminleridir; kesin tutar ve şartlar için danışmanlık al.</p>
       </div></section>
       </main>
       <div className="chrome" dangerouslySetInnerHTML={{ __html: nav.split('<!--SPLIT-->')[1] }} />

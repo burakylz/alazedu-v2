@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const age = s.ageMin && s.ageMax ? ` (${s.ageMin}–${s.ageMax} yaş)` : ''
   return {
     title: `${s.name} — ${s.city} Yaz Okulu ${sezon(s.dates)}${age}`,
-    description: `${s.name}, ${s.city} (İngiltere) ${sezon(s.dates)} yaz okulu: programlar, fiyat tablosu, konaklama, geziler ve kabul şartları. AlazEdu ile ücretsiz danışmanlık.`,
+    description: `${s.name}, ${s.city} (İngiltere) ${sezon(s.dates)} yaz okulu: programlar, fiyat tablosu, konaklama, geziler ve kabul şartları. AlazEdu ile danışmanlık.`,
     alternates: { canonical: `https://www.alazedu.com/yaz-okullari/${s.slug}` },
   }
 }
@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {s.priceFrom > 0 ? <span><Ic n="pound" /> <b style={{ color: 'var(--gold)' }}>£{s.priceFrom.toLocaleString('tr-TR')}</b>'den</span> : null}
           </div>
           <div style={{ display: 'flex', gap: 14, marginTop: 26 }}>
-            <Link href={`/iletisim?konu=yaz-okulu&okul=${encodeURIComponent(s.name)}`} className="btn-gold">Ücretsiz Danışmanlık Al</Link>
+            <Link href={`/iletisim?konu=yaz-okulu&okul=${encodeURIComponent(s.name)}`} className="btn-gold">Danışmanlık Al</Link>
             <Link href="/yaz-okullari" className="btn-ghost on-dark">← Tüm Yaz Okulları</Link>
           </div>
         </div>
@@ -88,7 +88,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <h2 style={{ marginBottom: 14 }}>{s.name}</h2>
         <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.8, maxWidth: 900 }}>
           {s.about ? s.about : `${s.name}, ${s.city} şehrinde düzenlenen bir yaz programıdır. İngilizce dersini spor, sanat, gezi ve akşam etkinlikleriyle birleştirir.`}
-          {' '}AlazEdu kayıt ve transferi ücretsiz yönetir; vize belgelerinde de yanında olur.
+          {' '}AlazEdu kayıt ve transferi yönetir; vize belgelerinde de yanında olur.
         </p>
       </div></section>
 
@@ -125,7 +125,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <section className="sec" style={{ paddingTop: 12 }}><div className="wrap">
           <div className="eyebrow" style={{ marginBottom: 8 }}>Fiyatlar</div>
           <h2 style={{ marginBottom: 6 }}>{fiyatYil} fiyat listesi</h2>
-          <p style={{ color: 'var(--mut)', fontSize: 14.5, lineHeight: 1.7, marginBottom: 14 }}>Fiyatlara genelde kurs, tam pansiyon konaklama, geziler, aktiviteler ve toplu havalimanı transferi dahildir. {fiyatYil < yil ? ` Sağlayıcının ${yil} fiyatları henüz yayımlanmadı; tablo son yayımlanan ${fiyatYil} listesidir.` : ''} Tutarlar bilgilendirme amaçlıdır; kesin fiyat için ücretsiz danışmanlık al.</p>
+          <p style={{ color: 'var(--mut)', fontSize: 14.5, lineHeight: 1.7, marginBottom: 14 }}>Fiyatlara genelde kurs, tam pansiyon konaklama, geziler, aktiviteler ve toplu havalimanı transferi dahildir. {fiyatYil < yil ? ` Sağlayıcının ${yil} fiyatları henüz yayımlanmadı; tablo son yayımlanan ${fiyatYil} listesidir.` : ''} Tutarlar bilgilendirme amaçlıdır; kesin fiyat için danışmanlık al.</p>
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
               <thead><tr>{s.priceTable[0].map((h, i) => (<th key={i} style={{ padding: '12px 14px', textAlign: i === 0 ? 'left' : 'center', borderBottom: '1px solid var(--line)', color: 'var(--mut2)', fontSize: 11.5, letterSpacing: '.05em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>{h}</th>))}</tr></thead>
@@ -155,9 +155,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="w"><b>Pakete dahil</b><span>Kurs, tam pansiyon konaklama (yurt/aile yanı), sosyal aktiviteler ve geziler; çoğu pakette havalimanı transferi.</span></div>
           <div className="w"><b>Konaklama</b><span>{s.accommodation || s.room || 'Yurt veya denetimli aile yanı; tam pansiyon.'}</span></div>
           <div className="w"><b>Vize</b><span>6 aya kadar programlar için genelde Standart Ziyaretçi Vizesi yeterlidir; 18 yaş altı için ebeveyn muvafakati gerekir.</span></div>
-          <div className="w"><b>Süreç</b><span>Danışmanlık → kamp & tarih seçimi → kayıt → vize belgeleri → konaklama & transfer. AlazEdu her adımda ücretsiz yanında.</span></div>
+          <div className="w"><b>Süreç</b><span>Danışmanlık → kamp & tarih seçimi → kayıt → vize belgeleri → konaklama & transfer. AlazEdu her adımda yanında.</span></div>
         </div>
-        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 14 }}>Bilgiler {yil} sezonu içindir ve sağlayıcıya göre değişebilir; kesin müfredat, tarih ve fiyat için ücretsiz danışmanlık al.</p>
+        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 14 }}>Bilgiler {yil} sezonu içindir ve sağlayıcıya göre değişebilir; kesin müfredat, tarih ve fiyat için danışmanlık al.</p>
       </div></section>
 
       </main>

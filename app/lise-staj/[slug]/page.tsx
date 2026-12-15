@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!p) return { title: 'Program Bulunamadı' }
   return {
     title: `${p.title} — Londra Lise Kariyer Programı 2026 (15–18 yaş)`,
-    description: `${p.title}: ${p.field} alanında Londra UCL'de meslek deneyimi. 15–18 yaş, 1–2 hafta. AlazEdu ile ücretsiz danışmanlık.`,
+    description: `${p.title}: ${p.field} alanında Londra UCL'de meslek deneyimi. 15–18 yaş, 1–2 hafta. AlazEdu ile danışmanlık.`,
     alternates: { canonical: `https://www.alazedu.com/lise-staj/${p.slug}` },
   }
 }
@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <span><Ic n="pound" /> <b style={{ color: 'var(--gold)' }}>£{p.priceFrom.toLocaleString('tr-TR')}</b>'ten</span>
           </div>
           <div style={{ display: 'flex', gap: 14, marginTop: 26 }}>
-            <Link href={`/iletisim?konu=lise-staj&okul=${encodeURIComponent(p.title)}`} className="btn-gold">Ücretsiz Danışmanlık Al</Link>
+            <Link href={`/iletisim?konu=lise-staj&okul=${encodeURIComponent(p.title)}`} className="btn-gold">Danışmanlık Al</Link>
             <Link href="/lise-staj" className="btn-ghost on-dark">← Tüm Programlar</Link>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="sec" style={{ paddingTop: 50, paddingBottom: 0 }}><div className="wrap">
         <div className="eyebrow" style={{ marginBottom: 8 }}>Program Hakkında</div>
         <h2 style={{ marginBottom: 14 }}>Genel bakış</h2>
-        <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.8, maxWidth: 880 }}>{p.desc} Program; alanında uzman profesyonellerle çalışma, dünyaca ünlü UCL kampüsünde üniversite hayatını deneyimleme ve üniversite başvurunu güçlendirme fırsatı sunar. Kayıt ve konaklamayı AlazEdu ücretsiz yönetir; vize belgelerinde de yanında olur.</p>
+        <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.8, maxWidth: 880 }}>{p.desc} Program; alanında uzman profesyonellerle çalışma, dünyaca ünlü UCL kampüsünde üniversite hayatını deneyimleme ve üniversite başvurunu güçlendirme fırsatı sunar. Kayıt ve konaklamayı AlazEdu yönetir; vize belgelerinde de yanında olur.</p>
       </div></section>
 
       <section className="sec" style={{ paddingTop: 36 }}><div className="wrap">
@@ -109,7 +109,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="w"><b>Uzman mentorlar</b><span>Alanın önde gelen profesyonelleriyle çalışma ve networking.</span></div>
           <div className="w"><b>UCL kampüs deneyimi</b><span>Konaklamalı pakette UCL yurdunda kalma ve sosyal etkinlikler.</span></div>
         </div>
-        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 14 }}>Program içeriği sağlayıcı (InvestIN) verilerine dayanır; kesin müfredat ve tarihler için ücretsiz danışmanlık al. 18 yaş altı için ebeveyn muvafakati gerekir.</p>
+        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 14 }}>Program içeriği sağlayıcı (InvestIN) verilerine dayanır; kesin müfredat ve tarihler için danışmanlık al. 18 yaş altı için ebeveyn muvafakati gerekir.</p>
       </div></section>
 
       </main>

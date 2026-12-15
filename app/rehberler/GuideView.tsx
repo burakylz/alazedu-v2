@@ -49,8 +49,8 @@ export default function GuideView({ slug }: { slug: string }) {
 
           <div style={{ marginTop: 40, background: 'var(--card2)', border: '1px solid var(--line)', borderRadius: 18, padding: '28px 30px', textAlign: 'center' }}>
             <h3 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 24, marginBottom: 8 }}>Süreci birlikte yürütelim</h3>
-            <p style={{ color: 'var(--mut)', fontSize: 16, maxWidth: 520, margin: '0 auto 18px' }}>Sana özel yol haritası için ücretsiz danışmanlık al; her adımda yanındayız.</p>
-            <Link href="/iletisim" className="btn-gold">Ücretsiz Danışmanlık Al</Link>
+            <p style={{ color: 'var(--mut)', fontSize: 16, maxWidth: 520, margin: '0 auto 18px' }}>Sana özel yol haritası için danışmanlık al; her adımda yanındayız.</p>
+            <Link href="/iletisim" className="btn-gold">Danışmanlık Al</Link>
           </div>
 
           <div style={{ marginTop: 44 }}>

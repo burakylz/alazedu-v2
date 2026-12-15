@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!s) return { title: 'Dil Okulu Bulunamadı' }
   return {
     title: `${s.name} — ${s.city} Dil Okulu, 2026 Fiyatları ve Kurslar`,
-    description: `${s.name} (${s.city}, İngiltere) dil okulu: kurslar, haftalık ücretler, konaklama ve kabul şartları. AlazEdu ile ücretsiz danışmanlık.`,
+    description: `${s.name} (${s.city}, İngiltere) dil okulu: kurslar, haftalık ücretler, konaklama ve kabul şartları. AlazEdu ile danışmanlık.`,
     alternates: { canonical: `https://www.alazedu.com/dil-okullari/${s.slug}` },
   }
 }
@@ -94,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           </div>
           <div style={{ display: 'flex', gap: 14, marginTop: 26 }}>
-            <Link href={`/iletisim?konu=dil-okulu&okul=${encodeURIComponent(s.name)}`} className="btn-gold">Ücretsiz Danışmanlık Al</Link>
+            <Link href={`/iletisim?konu=dil-okulu&okul=${encodeURIComponent(s.name)}`} className="btn-gold">Danışmanlık Al</Link>
             <Link href="/dil-okullari" className="btn-ghost on-dark">← Tüm Dil Okulları</Link>
           </div>
         </div>
@@ -107,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {s.name}, {s.city} şehrinde yer alan, uluslararası öğrencilere İngilizce eğitimi sunan akredite bir dil okuludur.
           {s.cap ? ` Yaklaşık ${s.cap} öğrenci kapasitesine sahip okulda` : ' Okulda'} dersler{s.avgClass ? ` ortalama ${s.avgClass} kişilik sınıflarda` : ''} {s.lesson ? `${s.lesson} dakikalık ders saatleriyle` : ''} işlenir.
           Genel İngilizce, yoğun programlar, IELTS hazırlık ve iş İngilizcesi gibi kurslarla her seviye ve hedefe uygun seçenekler sunulur.
-          {s.uni ? ' Okul ayrıca üniversite yerleştirme desteği de sağlar.' : ''} AlazEdu, bu okula başvuru, kayıt ve konaklama sürecini ücretsiz yönetir; vize belgelerinde de yanında olur.
+          {s.uni ? ' Okul ayrıca üniversite yerleştirme desteği de sağlar.' : ''} AlazEdu, bu okula başvuru, kayıt ve konaklama sürecini yönetir; vize belgelerinde de yanında olur.
         </p>
       </div></section>
 
@@ -153,7 +153,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           ))}
         </div>
-        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 12 }}>Tutarlar yalnızca eğitim ücreti içindir (konaklama hariç) ve 2026 girişi için tahminîdir. Kesin fiyat için ücretsiz danışmanlık al.</p>
+        <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 12 }}>Tutarlar yalnızca eğitim ücreti içindir (konaklama hariç) ve 2026 girişi için tahminîdir. Kesin fiyat için danışmanlık al.</p>
       </div></section>
 
       <section className="sec" style={{ paddingTop: 12 }}><div className="wrap">

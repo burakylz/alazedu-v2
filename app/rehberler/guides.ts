@@ -18,7 +18,7 @@ export const guides: Guide[] = [
     read: '6 dk',
     intro: 'İngiltere’de üniversiteye kayıt, doğru planlandığında oldukça net ilerleyen bir süreçtir. AlazEdu olarak ilk görüşmeden uçağa binene kadar her adımı birlikte yürütüyoruz. Aşağıda süreci adım adım bulabilirsin.',
     sections: [
-      { h: '1. Ücretsiz danışmanlık & hedef belirleme', p: 'Önce seninle tanışıyor; bölüm tercihini, akademik notlarını, bütçeni ve hedef şehrini konuşuyoruz. Buna göre sana uygun bir üniversite listesi çıkarıyoruz.' },
+      { h: '1. Danışmanlık & hedef belirleme', p: 'Önce seninle tanışıyor; bölüm tercihini, akademik notlarını, bütçeni ve hedef şehrini konuşuyoruz. Buna göre sana uygun bir üniversite listesi çıkarıyoruz.' },
       { h: '2. Üniversite ve bölüm seçimi', p: 'Profiline en uygun 3–5 üniversiteyi belirliyoruz. Lisansta genelde UCAS üzerinden 5 tercihe kadar; yüksek lisansta doğrudan üniversiteye başvuru yapılır.' },
       { h: '3. Belgelerin hazırlanması', p: 'Transkript, diploma, niyet mektubu (SOP), referans mektupları ve dil belgesi gibi evrakları birlikte eksiksiz hazırlıyoruz. (Detaylı liste için “Başvuru Belgeleri” rehberine bak.)' },
       { h: '4. Başvuru', p: 'Başvuruları üniversitelere iletiyor, süreç boyunca takibini biz yapıyoruz.' },
@@ -27,7 +27,7 @@ export const guides: Guide[] = [
       { h: '7. CAS belgesi', p: 'Kesin kabulden sonra üniversite vize için gerekli olan CAS (Confirmation of Acceptance for Studies) numarasını verir.' },
       { h: '8. Öğrenci vizesi', p: 'CAS ve finansal belgelerle Student Visa başvurusu yapılır. (Detay için “UK Vize & 28 Gün Kuralı” rehberine bak.)' },
       { h: '9. Konaklama & uçuş', p: 'Yurt veya özel konaklama ayarlanır, uçuş planlanır.' },
-      { h: '10. Oryantasyon & sonrası destek', p: 'İngiltere’ye vardığında oryantasyon, banka hesabı ve yerleşim konularında da yanındayız.', note: 'Her öğrencinin süreci farklıdır; kesin adımlar ve tarihler için ücretsiz danışmanlık al.' },
+      { h: '10. Oryantasyon & sonrası destek', p: 'İngiltere’ye vardığında oryantasyon, banka hesabı ve yerleşim konularında da yanındayız.', note: 'Her öğrencinin süreci farklıdır; kesin adımlar ve tarihler için danışmanlık al.' },
     ],
   },
   {
