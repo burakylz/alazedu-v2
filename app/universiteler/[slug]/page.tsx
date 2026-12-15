@@ -61,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 42, lineHeight: 1.08, letterSpacing: '-.01em' }}>{u.name}</h1>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 12, color: 'var(--mut)', fontSize: 15 }}>
                 <span><Ic n="pin" /> {u.city}, {u.ulke || 'İngiltere'}</span>
-                {u.qs !== '—' && <span><Ic n="trophy" /> QS <b style={{ color: 'var(--txt)' }}>#{u.qs}</b></span>}
+                {u.qs !== '—' && <span><Ic n="trophy" /> QS 2026 <b style={{ color: 'var(--txt)' }}>#{u.qs}</b></span>}
                 <span><Ic n="cap" /> <b style={{ color: 'var(--txt)' }}>{u.programs.length}</b> program</span>
                 {isFinite(minFee) && <span><Ic n="pound" /> <b style={{ color: 'var(--gold)' }}>£{minFee.toLocaleString('tr-TR')}</b>'den/yıl</span>}
               </div>

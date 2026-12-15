@@ -51,7 +51,7 @@ export default function UniGrid({ unis, cities }: { unis: U[]; cities: string[] 
           {filtered.map((u) => (
             <Link key={u.slug} href={`/universiteler/${u.slug}`} className="ucard">
               <div className="logo" style={{ background: u.imgBg }}>
-                {u.qs !== '—' && <span className="qsb">QS #{u.qs}</span>}
+                {u.qs !== '—' && <span className="qsb">QS 2026 #{u.qs}</span>}
                 {u.img ? <img src={u.img} alt={u.name} loading="lazy" /> : <span className="ini">{ini(u.name)}</span>}
               </div>
               <div className="body">
