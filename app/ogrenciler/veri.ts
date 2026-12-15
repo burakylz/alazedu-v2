@@ -18,24 +18,11 @@ export const HIKAYELER: Hikaye[] = [
 ]
 
 export const INSTAGRAM = 'https://instagram.com/enesalazedu'
-const FEED = 'https://feeds.behold.so/ET1G47dHMLG524cqPZrY'
 
-/**
- * Instagram takipçi sayısı. Buraya gerçek sayıyı yaz (örn. 24500); boş (null) kalırsa sayı gösterilmez.
- * Behold yeniden bağlanınca OTOMATIK = true yapılabilir.
- */
+/** Instagram takipçi sayısı. Buraya gerçek sayıyı yaz (örn. 24500); boş (null) kalırsa sayı gösterilmez. */
 export const TAKIPCI_ELLE: number | null = 20400
-const OTOMATIK = false
 
 export async function takipci(): Promise<number | null> {
-  if (TAKIPCI_ELLE) return TAKIPCI_ELLE
-  if (!OTOMATIK) return null
-  try {
-    const r = await fetch(FEED, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(5000) })
-    const n = (await r.json())?.followersCount
-    return typeof n === 'number' && n > 0 ? n : null
-  } catch {
-    return null
-  }
+  return TAKIPCI_ELLE
 }
 export const kisa = (n: number) => new Intl.NumberFormat('tr-TR', { notation: 'compact', maximumFractionDigits: 1 }).format(n)

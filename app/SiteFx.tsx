@@ -39,11 +39,17 @@ export default function SiteFx() {
       const t = e.target as Element
       if (t.closest('[data-navtoggle]')) { setMenu(!isOpen()); return }
       if (isOpen() && !t.closest('.navlinks')) setMenu(false)
+      const sn = t.closest<HTMLElement>('[data-rail]')
+      if (sn) {
+        const raf = document.querySelector<HTMLElement>(sn.dataset.rail || '')
+        if (raf) raf.scrollBy({ left: Number(sn.dataset.dir) * raf.clientWidth * 0.8, behavior: 'smooth' })
+        return
+      }
       const yt = t.closest<HTMLElement>('[data-yt]')
       if (yt) {
         const f = document.createElement('iframe')
         f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1&rel=0&playsinline=1`
-        f.title = 'Sussex Üniversitesi kampüs turu'
+        f.title = (yt.getAttribute('aria-label') || 'YouTube videosu').replace('Videoyu oynat: ', '')
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
         f.className = 'ytframe'
         yt.replaceWith(f)
@@ -91,7 +97,7 @@ export default function SiteFx() {
     }
   }, [])
 
-  // Sayfa değişince: aktif menü öğesi ve Instagram bileşeni.
+  // Sayfa değişince: aktif menü öğesi.
   useEffect(() => {
     document.querySelector('nav')?.classList.remove('open')
     document.querySelectorAll<HTMLAnchorElement>('.navlinks a').forEach((a) => {
@@ -100,18 +106,6 @@ export default function SiteFx() {
       a.classList.toggle('active', on)
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current')
     })
-    const w = document.querySelector('behold-widget')
-    if (!w) return
-    const io = new IntersectionObserver((es) => {
-      if (!es.some((x) => x.isIntersecting)) return
-      io.disconnect()
-      if (document.querySelector('script[data-behold]')) return
-      const s = document.createElement('script')
-      s.type = 'module'; s.src = 'https://w.behold.so/widget.js'; s.dataset.behold = ''
-      document.head.append(s)
-    }, { rootMargin: '600px' })
-    io.observe(w)
-    return () => io.disconnect()
   }, [pathname])
 
   useGSAP(() => {

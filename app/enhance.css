@@ -170,3 +170,43 @@ body .scard,body .ucard{content-visibility:auto;contain-intrinsic-size:auto 220p
 }
 
 @media(max-width:600px){.dark-hero .btn-gold,.dark-hero .btn-ghost{flex:1;padding:12px 14px;text-align:center}}
+
+/* YouTube videoları (ana sayfa) */
+.ytfeat{max-width:980px;margin:0 auto}
+.ytbox{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 22px 50px -28px rgba(14,28,52,.5)}
+.ytbox .ytlite img{opacity:1;transition:transform .35s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.ytbox .ytlite:hover img{transform:scale(1.04)}}
+.ytbox .badge,.ytbox .dur{position:absolute;pointer-events:none;font-weight:800;border-radius:999px}
+.ytbox .badge{top:14px;left:14px;background:var(--yel,#ffc629);color:var(--ink,#0a1a33);font-size:13px;padding:5px 12px}
+.ytbox .dur{right:10px;bottom:10px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.yttitle{margin:12px 2px 0;font-weight:700;font-size:15px;line-height:1.35}
+.ytfeat .yttitle{font-size:19px;text-align:center}
+.ytrowhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:48px 0 18px}
+.ytrowhead h3{font-size:22px;margin:0}
+.ytrow{list-style:none;margin:0;padding:0 0 8px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ytrow::-webkit-scrollbar{display:none}
+.ytcard{scroll-snap-align:start;min-width:0}
+.ytcard .ytlite .play{width:52px;height:52px}
+.shbtns{display:flex;align-items:center;gap:10px}
+.shnav{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease-out)}
+.shnav:active{transform:scale(.94)}
+@media (max-width:860px){.ytrow{grid-auto-columns:78%}.shnav{display:none}.ytfeat .yttitle{font-size:16px}}
+
+/* Instagram Reels (ana sayfa) */
+.iglayout{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}
+.igreel{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;color:#fff;box-shadow:0 22px 50px -28px rgba(14,28,52,.55)}
+.igreel img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.igreel:hover img{transform:scale(1.04)}}
+.igreel:active{transform:scale(.98)}
+.igreel .badge{position:absolute;top:12px;left:12px;background:var(--yel,#ffc629);color:var(--ink,#0a1a33);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.igopen{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.igcap{position:absolute;left:0;right:0;bottom:0;padding:60px 12px 12px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0));display:flex;flex-direction:column;gap:4px;text-align:left}
+.igviews{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.igt{font-size:13px;font-weight:600;line-height:1.3}
+.igreel.big .igviews{font-size:16px}.igreel.big .igt{font-size:16px}
+.igstat{font-size:17px;margin:0;color:var(--mut)}.igstat b{font-family:var(--display);font-size:44px;display:block;line-height:1.05;margin-bottom:6px;color:var(--ink,#0a1a33)}.igstat mark{background:linear-gradient(transparent 58%,var(--yel,#ffc629) 58%);color:inherit;padding:0 4px}
+.igside .ytrowhead{margin:24px 0 16px}
+.igrow{list-style:none;margin:0;padding:0 0 8px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.igrow::-webkit-scrollbar{display:none}
+.igrow li{scroll-snap-align:start;min-width:0}
+@media (max-width:860px){.iglayout{grid-template-columns:1fr;gap:24px}.igfeat{max-width:300px;margin:0 auto;width:100%}.igrow{grid-auto-columns:46%}}

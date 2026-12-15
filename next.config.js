@@ -3,11 +3,11 @@ const dev = process.env.NODE_ENV !== 'production'
 const csp = [
   "default-src 'self'",
   // Sayfalar statik üretildiği için Next.js'in satır içi betikleri 'unsafe-inline' ister.
-  `script-src 'self' 'unsafe-inline' https://w.behold.so${dev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: https:",
-  `connect-src 'self' https://*.behold.so${dev ? ' ws:' : ''}`,
+  `connect-src 'self'${dev ? ' ws:' : ''}`,
   // YouTube videosu ve Cal.com randevu takvimi
   "frame-src 'self' https://www.youtube-nocookie.com https://cal.com https://app.cal.com https://*.stripe.com",
   "media-src 'self' https:",

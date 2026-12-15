@@ -25,7 +25,7 @@ export const kurum = {
       areaServed: ['TR', 'GB'],
       founder: { '@type': 'Person', name: 'Enes', alumniOf: { '@type': 'CollegeOrUniversity', name: 'Birkbeck, University of London' } },
       contactPoint: { '@type': 'ContactPoint', telephone: TEL, contactType: 'customer service', availableLanguage: ['Turkish', 'English'] },
-      sameAs: ['https://instagram.com/enesalazedu', 'https://tiktok.com/@enesalazedu', 'https://www.youtube.com/@enesnssss'],
+      sameAs: ['https://instagram.com/enesalazedu', 'https://tiktok.com/@enesalazedu', 'https://www.youtube.com/@enesalazedu'],
     },
     {
       '@type': 'ProfessionalService',
