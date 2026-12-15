@@ -117,7 +117,7 @@ export default function SchoolGrid({ schools, cities }: { schools: S[]; cities: 
             ))}
           </div>
           {filtered.length === 0 && <p style={{ color: 'var(--mut2)', padding: '40px 0', textAlign: 'center' }}>Bu filtreyle okul bulunamadı.</p>}
-          <p style={{ color: 'var(--mut2)', fontSize: 12, marginTop: 22 }}>Şehir görselleri: Wikimedia Commons (CC BY-SA). Okul logoları ilgili kurumlara aittir.</p>
+          <p style={{ color: 'var(--mut2)', fontSize: 12, marginTop: 22 }}>Şehir görselleri: Wikimedia Commons; yazar ve lisanslar <a href="/gorsel-kaynaklari" style={{ textDecoration: 'underline' }}>Görsel kaynakları</a> sayfasında. Okul logoları ilgili kurumlara aittir.</p>
         </div>
       </div>
 
