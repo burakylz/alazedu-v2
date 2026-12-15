@@ -101,7 +101,7 @@ export default function LiseStaj() {
           <div className="w"><b>Sertifika & referans</b><span>Kişiye özel tamamlama sertifikası ve sektörel referans mektubu.</span></div>
           <div className="w"><b>UCAS avantajı</b><span>2 haftalık seçeneklerde Level 3 yeterlilik ve UCAS puanı; üniversite başvurusunda güçlü dosya.</span></div>
         </div>
-        <p style={{ color: 'var(--mut)', fontSize: 15, lineHeight: 1.75, marginTop: 18 }}>Vize: 18 yaş altı öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir; kısa süreli programlar için genellikle Standart Ziyaretçi Vizesi yeterlidir. Başvuru, vize ve konaklama dahil tüm süreci AlazEdu ücretsiz yönetir.</p>
+        <p style={{ color: 'var(--mut)', fontSize: 15, lineHeight: 1.75, marginTop: 18 }}>Vize: 18 yaş altı öğrenciler için ebeveyn muvafakati ve kabul mektubu gerekir; kısa süreli programlar için genellikle Standart Ziyaretçi Vizesi yeterlidir. Başvuru ve konaklamayı AlazEdu ücretsiz yönetir; vize belgelerinde de yanında olur.</p>
       </div></section>
 
       </main>

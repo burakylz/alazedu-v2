@@ -88,7 +88,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <h2 style={{ marginBottom: 14 }}>{s.name}</h2>
         <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.8, maxWidth: 900 }}>
           {s.about ? s.about : `${s.name}, ${s.city} şehrinde düzenlenen bir yaz programıdır. İngilizce dersini spor, sanat, gezi ve akşam etkinlikleriyle birleştirir.`}
-          {' '}AlazEdu kayıt, vize ve transfer dahil tüm süreci ücretsiz yönetir.
+          {' '}AlazEdu kayıt ve transferi ücretsiz yönetir; vize belgelerinde de yanında olur.
         </p>
       </div></section>
 
@@ -155,7 +155,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="w"><b>Pakete dahil</b><span>Kurs, tam pansiyon konaklama (yurt/aile yanı), sosyal aktiviteler ve geziler; çoğu pakette havalimanı transferi.</span></div>
           <div className="w"><b>Konaklama</b><span>{s.accommodation || s.room || 'Yurt veya denetimli aile yanı; tam pansiyon.'}</span></div>
           <div className="w"><b>Vize</b><span>6 aya kadar programlar için genelde Standart Ziyaretçi Vizesi yeterlidir; 18 yaş altı için ebeveyn muvafakati gerekir.</span></div>
-          <div className="w"><b>Süreç</b><span>Danışmanlık → kamp & tarih seçimi → kayıt → vize → konaklama & transfer. Tümünü AlazEdu ücretsiz yönetir.</span></div>
+          <div className="w"><b>Süreç</b><span>Danışmanlık → kamp & tarih seçimi → kayıt → vize belgeleri → konaklama & transfer. AlazEdu her adımda ücretsiz yanında.</span></div>
         </div>
         <p style={{ color: 'var(--mut2)', fontSize: 12.5, marginTop: 14 }}>Bilgiler {yil} sezonu içindir ve sağlayıcıya göre değişebilir; kesin müfredat, tarih ve fiyat için ücretsiz danışmanlık al.</p>
       </div></section>

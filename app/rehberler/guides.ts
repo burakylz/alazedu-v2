@@ -90,7 +90,7 @@ export const guides: Guide[] = [
         'IHS (sağlık sigortası ücreti) ödemesi',
         'Biyometrik (parmak izi + fotoğraf) randevusu',
       ] },
-      { h: 'Ne zaman başvurulur?', p: 'Vize başvurusu CAS alındıktan sonra, program başlangıcından en fazla 6 ay önce yapılabilir.', note: 'Vize kuralları sık güncellenir. Sürecin tamamını birlikte, hatasız yürütüyoruz — bize ulaş.' },
+      { h: 'Ne zaman başvurulur?', p: 'Vize başvurusu CAS alındıktan sonra, program başlangıcından en fazla 6 ay önce yapılabilir.', note: 'Vize kuralları sık güncellenir. Başvurmadan önce güncel kuralları gov.uk’den kontrol et; belgelerini hazırlarken yanında oluruz — bize ulaş.' },
     ],
   },
   {

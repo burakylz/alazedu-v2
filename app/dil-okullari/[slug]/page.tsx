@@ -107,7 +107,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {s.name}, {s.city} şehrinde yer alan, uluslararası öğrencilere İngilizce eğitimi sunan akredite bir dil okuludur.
           {s.cap ? ` Yaklaşık ${s.cap} öğrenci kapasitesine sahip okulda` : ' Okulda'} dersler{s.avgClass ? ` ortalama ${s.avgClass} kişilik sınıflarda` : ''} {s.lesson ? `${s.lesson} dakikalık ders saatleriyle` : ''} işlenir.
           Genel İngilizce, yoğun programlar, IELTS hazırlık ve iş İngilizcesi gibi kurslarla her seviye ve hedefe uygun seçenekler sunulur.
-          {s.uni ? ' Okul ayrıca üniversite yerleştirme desteği de sağlar.' : ''} AlazEdu, bu okula başvurudan vizeye ve konaklamaya kadar tüm süreci ücretsiz yönetir.
+          {s.uni ? ' Okul ayrıca üniversite yerleştirme desteği de sağlar.' : ''} AlazEdu, bu okula başvuru, kayıt ve konaklama sürecini ücretsiz yönetir; vize belgelerinde de yanında olur.
         </p>
       </div></section>
 
@@ -162,7 +162,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="w"><b>Aile Yanı (Homestay)</b><span>Denetimli yerel ailelerin yanında, genelde yarım pansiyon dahil; ekonomik ve günlük pratik için ideal.</span></div>
           <div className="w"><b>Öğrenci Yurdu</b><span>Özel banyolu odalar ve ortak mutfak; faturalar dahil, daha bağımsız (genelde 18+).</span></div>
           <div className="w"><b>Vize</b><span>6 aya kadar Standart Ziyaretçi Vizesi; 6–11 ay için Kısa Süreli Öğrenci Vizesi. Kabul mektubu + banka dökümü gerekir.</span></div>
-          <div className="w"><b>Süreç</b><span>Danışmanlık → okul & kurs seçimi → kayıt & kabul mektubu → vize → konaklama. Tümünü AlazEdu yönetir.</span></div>
+          <div className="w"><b>Süreç</b><span>Danışmanlık → okul & kurs seçimi → kayıt & kabul mektubu → vize belgeleri → konaklama. AlazEdu her adımda yanında.</span></div>
         </div>
       </div></section>
 

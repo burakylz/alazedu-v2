@@ -25,7 +25,7 @@ const HIZMET: [string, string, string][] = [
 const ADIM: [string, string][] = [
   ['Danışmanlık', 'Hedeflerini ve bütçeni birlikte belirleriz.'],
   ['Program seçimi', 'Sana en uygun okul ve programı seçeriz.'],
-  ['Kabul & vize', 'Başvuru, kabul ve vize sürecini yönetiriz.'],
+  ['Kabul & vize', 'Başvuru ve kabulü yönetir, vize belgelerinde yanında oluruz.'],
   ['Yola çık', 'Konaklama ve oryantasyonla seni uğurlarız.'],
 ]
 

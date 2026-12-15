@@ -70,7 +70,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="sec" style={{ paddingTop: 50, paddingBottom: 0 }}><div className="wrap">
         <div className="eyebrow" style={{ marginBottom: 8 }}>Program Hakkında</div>
         <h2 style={{ marginBottom: 14 }}>Genel bakış</h2>
-        <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.8, maxWidth: 880 }}>{p.desc} Program; alanında uzman profesyonellerle çalışma, dünyaca ünlü UCL kampüsünde üniversite hayatını deneyimleme ve üniversite başvurunu güçlendirme fırsatı sunar. Kayıt, vize ve konaklama dahil tüm süreci AlazEdu ücretsiz yönetir.</p>
+        <p style={{ color: 'var(--mut)', fontSize: 16, lineHeight: 1.8, maxWidth: 880 }}>{p.desc} Program; alanında uzman profesyonellerle çalışma, dünyaca ünlü UCL kampüsünde üniversite hayatını deneyimleme ve üniversite başvurunu güçlendirme fırsatı sunar. Kayıt ve konaklamayı AlazEdu ücretsiz yönetir; vize belgelerinde de yanında olur.</p>
       </div></section>
 
       <section className="sec" style={{ paddingTop: 36 }}><div className="wrap">

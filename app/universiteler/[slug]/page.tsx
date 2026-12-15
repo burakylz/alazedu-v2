@@ -125,7 +125,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="w"><b>İngilizce (IELTS)</b><span>{u.ielts[0] ? u.ielts.join(' · ') : 'Programa göre IELTS 6.0–7.0'}</span></div>
             <div className="w"><b>Başvuru Dönemi</b><span>Eylül 2026 girişi · başvurular yaz aylarında kapanır</span></div>
             <div className="w"><b>Gerekli Belgeler</b><span>CV, pasaport & kimlik, lise diploması + transkript (yeminli tercüme), SOP, en az 1 akademik referans, varsa IELTS</span></div>
-            <div className="w"><b>Süreç</b><span>Belge → başvuru → ön kabul → vize → konaklama; tümünü AlazEdu yönetir</span></div>
+            <div className="w"><b>Süreç</b><span>Belge → başvuru → ön kabul → vize belgeleri → konaklama; AlazEdu her adımda yanında</span></div>
           </div>
         </div>
       </section>
