@@ -27,7 +27,7 @@ export default function OcakKayitlari() {
             {[
               ['Zaman kaybı yok', 'Eylül’ü kaçıranlar için bir yıl beklemeden başlama imkânı.'],
               ['Geniş program seçeneği', 'Lisans, yüksek lisans, Foundation ve dil okulu programlarında Ocak girişi mevcuttur.'],
-              ['Erken planlama avantajı', 'Vize ve konaklama süreçleri için erken başvuru, yer garantisi sağlar.'],
+              ['Erken planlama avantajı', 'Vize ve konaklama süreçleri için erken başvuru, yer bulma şansını artırır.'],
             ].map(([t, d], i) => (
               <div key={i} style={{ display: 'flex', gap: 12, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 14, padding: '16px 18px' }}>
                 <span style={{ color: 'var(--gold)', fontWeight: 700, flexShrink: 0 }}>✓</span>

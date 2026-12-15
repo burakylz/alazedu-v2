@@ -23,7 +23,7 @@ export default function Page() {
           <div style={{ maxWidth: 720 }}>
             <div className="eyebrow">Randevu Al</div>
             <h1 style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 46, lineHeight: 1.08, letterSpacing: '-.015em', margin: '14px 0 16px' }}>{DANISMAN} ile birebir görüş</h1>
-            <p style={{ color: 'var(--mut)', fontSize: 16.5, lineHeight: 1.8 }}>Okul seçimi, başvuru, vize ve bütçe: aklındaki her şeyi 60 dakikada konuşalım.</p>
+            <p style={{ color: 'var(--mut)', fontSize: 16.5, lineHeight: 1.8 }}>Okul seçimi, başvuru, belgeler ve bütçe: aklındaki her şeyi 60 dakikada konuşalım.</p>
             <div style={{ marginTop: 22, display: 'grid', gap: 12 }}>
               <div style={s}><Ic n="chat" /> <span>Görüşme yerini takvimde seçebilirsin; randevu bilgileri e-postana gelir</span></div>
               <div style={s}><Ic n="check" /> <span>Ödeme kartla, güvenli şekilde alınır.</span></div>
@@ -39,6 +39,9 @@ export default function Page() {
           </div>
           <p style={{ marginTop: 14, fontSize: 14, color: 'var(--mut)' }}>
             Takvim açılmıyorsa <a href={CAL_LINK} target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'underline' }}>buradan randevu al</a>.
+          </p>
+          <p style={{ marginTop: 10, fontSize: 13.5, lineHeight: 1.7, color: 'var(--mut)', maxWidth: 760 }}>
+            Görüşme ücretlidir; toplam ücret ödeme adımından önce takvimde gösterilir. Ödeme yaparak <a href="/mesafeli-satis" style={{ color: 'inherit', textDecoration: 'underline' }}>Ön Bilgilendirme ve Mesafeli Satış Sözleşmesi</a>’ni ve <a href="/iptal-iade" style={{ color: 'inherit', textDecoration: 'underline' }}>İptal ve İade Koşulları</a>’nı okuyup kabul etmiş olursun. 14 gün içinde cayma hakkın vardır. Randevunu bugünden itibaren 14 gün içindeki bir tarihe alırsan, görüşmenin cayma süresi dolmadan yapılmasını açıkça talep etmiş olursun; görüşme tamamlandıktan sonra cayma hakkı sona erer. Kişisel verilerin <a href="/gizlilik" style={{ color: 'inherit', textDecoration: 'underline' }}>Gizlilik Metni</a>’ne göre işlenir.
           </p>
         </div>
       </section>

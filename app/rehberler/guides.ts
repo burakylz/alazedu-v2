@@ -73,9 +73,9 @@ export const guides: Guide[] = [
     sections: [
       { h: 'Student Visa nedir?', p: 'Lisansüstü ve lisans gibi uzun süreli programlar için verilen öğrenci vizesidir. Başvurmak için bir üniversiteden CAS belgesi almış olman gerekir.' },
       { h: 'Ne kadar para göstermen gerekir?', p: 'Gösterilmesi gereken tutar = bir yıllık öğrenim ücretinin ödenmemiş kısmı + yaşam masrafı. Yaşam masrafı resmî olarak şu şekilde hesaplanır (en çok 9 ay için):', list: [
-        'Londra içi: aylık £1.483 → 9 ay için £13.347',
-        'Londra dışı: aylık £1.136 → 9 ay için £10.224',
-      ], note: 'Bu tutarlar UK Home Office tarafından belirlenir ve zaman zaman güncellenir; başvuru öncesi gov.uk üzerinden teyit etmek gerekir.' },
+        'Londra içi: aylık £1.570 → 9 ay için £14.130',
+        'Londra dışı: aylık £1.203 → 9 ay için £10.827',
+      ], note: 'Tutarlar 30 Kasım 2026 ve sonrasında yapılan başvurular içindir. UK Home Office bu tutarları zaman zaman günceller; başvurudan önce gov.uk üzerinden mutlaka kontrol et.' },
       { h: '28 gün kuralı', p: 'Gösterilen paranın, vize başvurusundan önce hesabında kesintisiz 28 gün boyunca durmuş olması gerekir. Yani 28 gün boyunca bakiyenin hiçbir gün gerekli tutarın altına düşmemelidir.' },
       { h: 'Banka belgesi nasıl olmalı?', list: [
         'Banka hesap dökümü/mektubu, başvuru tarihinden en fazla 31 gün öncesine ait olmalı.',

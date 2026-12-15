@@ -1,5 +1,5 @@
 import YasalView, { yasalMeta } from '../yasal/YasalView'
-import { ADRESLER, b, SATICI, TELEFON } from '../yasal/bilgi'
+import { b, SATICI, TELEFON } from '../yasal/bilgi'
 
 export const metadata = yasalMeta('Mesafeli Satış Sözleşmesi', 'Online satın alınan danışmanlık randevuları için ön bilgilendirme ve mesafeli satış sözleşmesi.', '/mesafeli-satis')
 
@@ -8,7 +8,7 @@ export default function Page() {
     giris="Bu sözleşme, alazedu.com üzerinden satın alınan danışmanlık randevuları için 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği’ne göre düzenlenmiştir. Birleşik Krallık’ta yaşayan alıcılar için ayrıca Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 ve Consumer Rights Act 2015 hükümleri geçerlidir; alıcının yasal hakları bu sözleşmeyle kısıtlanamaz."
     bolumler={[
       { h: 'Taraflar', list: [
-        `Satıcı: ${SATICI()}. Adres: ${ADRESLER()}. Telefon: ${TELEFON}. E-posta: ${b('eposta')}. Vergi bilgisi: ${b('vergi')}.`,
+        `Satıcı: ${SATICI()}. Adres: ${b('adres')}. Telefon: ${TELEFON}.`,
         'Alıcı: Randevu sırasında ad, telefon ve e-posta bilgilerini veren kişi. Alıcı 18 yaşından büyük olmalıdır; öğrenci 18 yaşından küçükse sözleşmeyi velisi yapar.',
       ] },
       { h: 'Hizmet', p: ['Sözleşmenin konusu, alıcının seçtiği gün ve saatte online veya yüz yüze yapılacak yurt dışı eğitim danışmanlığı görüşmesidir. Görüşmenin türü, süresi, tarihi ve yüz yüze görüşmelerde adresi ödemeden önce alıcıya gösterilir.'] },

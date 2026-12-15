@@ -1,11 +1,11 @@
 import YasalView, { yasalMeta } from '../yasal/YasalView'
-import { ADRESLER, b, SATICI, TELEFON } from '../yasal/bilgi'
+import { b, SATICI, TELEFON } from '../yasal/bilgi'
 
 export const metadata = yasalMeta('Gizlilik ve KVKK Aydınlatma Metni', 'AlazEdu’nun kişisel verilerini nasıl topladığı, kullandığı ve koruduğu.', '/gizlilik')
 
 export default function Page() {
   return <YasalView yol="/gizlilik" baslik="Gizlilik ve KVKK Aydınlatma Metni"
-    giris={`Bu metin, AlazEdu’nun kişisel verilerini 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Birleşik Krallık veri koruma mevzuatı (UK GDPR) kapsamında nasıl işlediğini anlatır. Veri sorumlusu: ${SATICI()}. ${ADRESLER()}. E-posta: ${b('eposta')}. Telefon: ${TELEFON}.`}
+    giris={`Bu metin, AlazEdu’nun kişisel verilerini 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Birleşik Krallık veri koruma mevzuatı (UK GDPR) kapsamında nasıl işlediğini anlatır. Veri sorumlusu: ${SATICI()} (AlazEdu). Adres: ${b('adres')}. Telefon: ${TELEFON}.`}
     bolumler={[
       { h: 'Hangi bilgileri alıyoruz?', list: [
         'Danışmanlık formunda: ad soyad, telefon, e-posta, sınıf veya eğitim durumu, İngilizce seviyesi, ilgilendiğin konu ve yazdığın not.',
@@ -42,7 +42,7 @@ export default function Page() {
         'Otomatik sistemlerle yapılan analiz sonucu aleyhine çıkan bir karara itiraz etmek.',
         'Hukuka aykırı işleme nedeniyle zarar gördüysen giderilmesini istemek.',
       ] },
-      { h: 'Bize nasıl ulaşırsın?', p: [`Talebini ${TELEFON} numarasından telefon ya da WhatsApp ile, veya ${b('eposta')} adresine e-postayla iletebilirsin. En geç 30 gün içinde ücretsiz yanıtlarız.`] },
+      { h: 'Bize nasıl ulaşırsın?', p: [`Talebini ${TELEFON} numarasından telefon ya da WhatsApp ile iletebilirsin. En geç 30 gün içinde ücretsiz yanıtlarız.`] },
       { h: 'Şikâyet süreci', p: [
         'Verilerinin kullanımıyla ilgili bir şikâyetin varsa önce bize ilet. Şikâyetini aldığımızı 30 gün içinde bildiririz, gereken incelemeyi yaparız, süreç hakkında seni bilgilendiririz ve sonucu gecikmeden yazılı olarak iletiriz.',
         'Sonuçtan memnun kalmazsan Birleşik Krallık’ta Information Commissioner’s Office’e (ico.org.uk), Türkiye’de Kişisel Verileri Koruma Kurulu’na (kvkk.gov.tr) başvurabilirsin.',

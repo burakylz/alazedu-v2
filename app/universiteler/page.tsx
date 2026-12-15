@@ -61,7 +61,7 @@ export default function Universiteler() {
         <div className="wrap" style={{ maxWidth: 880, textAlign: 'center', margin: '0 auto' }}>
           <h2 style={{ marginBottom: 16 }}>İngiltere'de üniversite eğitimi 2026</h2>
           <p style={{ color: 'var(--mut)', fontSize: 16.5, lineHeight: 1.8 }}>
-            Birleşik Krallık yükseköğretim sektörü, en dinamik dönemlerinden birini yaşıyor. İngiltere, sadece akademik bir merkez değil; mezuniyet sonrası 2 yıllık <b style={{ color: 'var(--txt)' }}>Graduate Route</b> çalışma hakkı ve küresel yetenek vizeleriyle kariyer odaklı bir fırlatma rampası. Lisans çoğunlukla 3 yıl, yüksek lisans 1 yıldır. Aşağıdan şehir veya bölüme göre filtreleyerek hedefine uygun üniversiteyi bul; ücretsiz danışmanlıkla başvurunu AlazEdu ile tamamla.
+            Birleşik Krallık yükseköğretim sektörü, en dinamik dönemlerinden birini yaşıyor. İngiltere, sadece akademik bir merkez değil; mezuniyet sonrası <b style={{ color: 'var(--txt)' }}>Graduate Route</b> çalışma hakkı (1 Ocak 2027’den itibaren yapılan başvurularda 18 ay, doktorada 3 yıl) ve küresel yetenek vizeleriyle kariyer odaklı bir fırlatma rampası. Lisans çoğunlukla 3 yıl, yüksek lisans 1 yıldır. Aşağıdan şehir veya bölüme göre filtreleyerek hedefine uygun üniversiteyi bul; ücretsiz danışmanlıkla başvurunu AlazEdu ile tamamla.
           </p>
         </div>
       </section>
