@@ -7,6 +7,7 @@ import {
 } from './hesap'
 import type { Bolum } from './bolum'
 import BolumSec from './BolumSec'
+import UniSec from './UniSec'
 
 const RENK = ['#ffc629', '#7fb3ff', '#5fd0a5', '#f08a5d', '#c9a7ff', '#9aa6b8']
 const SV_KISA: Record<string, Seviye> = { f: 'Foundation Year', l: 'Bachelor', y: 'Master' }
@@ -109,13 +110,7 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
           <Secim ad="Seviye" deger={seviye} degis={v => { setSeviye(v); setUniSlug(''); setBolum(null) }} secenekler={SEVIYE} />
           {seviye === 'Bachelor' && <Secim ad="Süre" deger={String(yil) as '3' | '4'} degis={v => setYil(Number(v))} secenekler={[['3', '3 yıl'], ['4', '4 yıl (İskoçya ya da staj yılı)']]} />}
           <Secim ad="Nerede?" deger={konum} degis={v => { setKonum(v); setUniSlug(''); setBolum(null) }} secenekler={[['londra', 'Londra'], ['diger', 'Londra dışı']]} />
-          <div className="hes-alan">
-            <label htmlFor="hes-uni">Üniversite <span>(isteğe bağlı)</span></label>
-            <select id="hes-uni" value={uniSlug} onChange={e => { setUniSlug(e.target.value); setBolum(null) }}>
-              <option value="">Henüz bilmiyorum, ortalama göster</option>
-              {uygun.map(u => <option key={u.slug} value={u.slug}>{u.ad}{konum === 'diger' ? ` · ${u.sehir}` : ''}</option>)}
-            </select>
-          </div>
+          <UniSec key={`${seviye}-${konum}`} uniler={uygun} seviye={seviye} deger={uniSlug} degis={v => { setUniSlug(v); setBolum(null) }} />
           <BolumSec key={`${seviye}-${konum}-${uniSlug}`} seviye={seviye} konum={konum} uniSlug={uniSlug} deger={bolum} degis={setBolum} />
         </>) : (<>
           <div className="hes-alan">
