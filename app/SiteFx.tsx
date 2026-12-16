@@ -111,41 +111,13 @@ export default function SiteFx() {
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Kaydırınca beliren bloklar: yalnızca ekranın altında kalanlar gizlenir, ilk boyamada titreme olmaz.
-      const all = gsap.utils.toArray<HTMLElement>('main .sec .head, main .tiles > *, main .brows > *, main .expand > *, main .progs > *, main .why > *, main .steps > *, main .cities > *, main .ucards > *, main .quotes > *, main .faq > *, main .ctaband .box, main .aboutgrid > *')
-      const els = all.filter((el) => el.getBoundingClientRect().top > window.innerHeight)
-      gsap.set(els, { opacity: 0, y: 22, transition: 'none' })
-      // IntersectionObserver: sayfa yüksekliği sonradan değişse de hiçbir blok gizli kalmaz.
-      const io = new IntersectionObserver((es) => {
-        const b = es.filter((e) => e.isIntersecting).map((e) => e.target)
-        if (!b.length) return
-        b.forEach((el) => io.unobserve(el))
-        gsap.to(b, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.06, overwrite: true, clearProps: 'opacity,transform,transition' })
-      }, { rootMargin: '0px 0px -6% 0px' })
-      els.forEach((el) => io.observe(el))
-
-      // Sayaçlar: gerçek sayı HTML'de hazır durur, ekrana girince sayar.
-      gsap.utils.toArray<HTMLElement>('.statbar .s b').forEach((el) => {
-        const m = (el.textContent || '').match(/^([\d.]+)(\+?)$/)
-        if (!m || el.getBoundingClientRect().top < window.innerHeight) return
-        const end = Number(m[1].replace(/\./g, '')); const o = { v: 0 }; const final = el.textContent
-        ScrollTrigger.create({
-          trigger: el, start: 'top 92%', once: true,
-          onEnter: () => gsap.to(o, {
-            v: end, duration: 1.3, ease: 'power3.out',
-            onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('tr-TR') + m[2] },
-            onComplete: () => { el.textContent = final },
-          }),
-        })
-      })
-
+      // Bölümler kaydırınca belirmez: içerik hemen görünür. Hareket yalnızca üst bölümde ve şeritlerde.
       // Kurum şeridi kendi kendine değil, kaydırmayla akar.
       const track = document.querySelector('.marq .track')
       if (track) gsap.fromTo(track, { x: 0 }, { x: () => -Math.min(700, track.scrollWidth / 4), ease: 'none', scrollTrigger: { trigger: '.marq', start: 'top bottom', end: 'bottom top', scrub: true } })
 
       // 4 adım: ilerleme çizgisi.
       if (document.querySelector('.stepline')) gsap.fromTo('.stepline', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top 80%', end: 'top 35%', scrub: true } })
-      return () => io.disconnect()
     })
     mm.add('(prefers-reduced-motion: no-preference) and (min-width: 921px)', () => {
       if (!document.querySelector('.xhero')) return

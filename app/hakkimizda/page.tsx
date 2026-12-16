@@ -45,7 +45,7 @@ export default async function Hakkimizda() {
             <li><b>~5 yıl</b><span>öğrencileri İngiltere&apos;ye taşıyoruz</span></li>
             <li><b>Londra + İstanbul</b><span>iki ülkede ekip</span></li>
             <li><b>6 il</b><span>Taksim merkez ofis ve 5 ilde hizmet</span></li>
-            <li><b>British Council</b><span>onaylı danışmanlık</span></li>
+            <li><b>1,1 milyon+</b><span>Instagram video izlenmesi</span></li>
           </ul>
         </div></section>
 
