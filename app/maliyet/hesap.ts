@@ -17,11 +17,9 @@ const DIL_YERLESTIRME = 70
 const TRANSFER = 120
 const KONAKLAMA_HAFTALIK = { aile: { londra: 260, diger: 200 }, yurt: { londra: 380, diger: 280 } }
 const HARCAMA_HAFTALIK = { londra: 120, diger: 90 } // ulaşım, yemek, telefon, cep harçlığı
-export const YASAM_TARZI = { ekonomik: 0.85, orta: 1, rahat: 1.25 } as const
 
 export type Seviye = 'Foundation Year' | 'Bachelor' | 'Master'
 export type Konum = 'londra' | 'diger'
-export type Tarz = keyof typeof YASAM_TARZI
 export type UniOzet = { slug: string; ad: string; londra: boolean; sehir: string; ucret: Partial<Record<Seviye, [number, number, number]>> }
 export type DilOzet = { slug: string; ad: string; sehir: string; haftalik: number }
 export type Kalem = { ad: string; tutar: number; not?: string }
@@ -34,7 +32,7 @@ export const sterlin = (n: number) => new Intl.NumberFormat('tr-TR', { style: 'c
 export const lira = (n: number) => new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 }).format(Math.round(n / 1000) * 1000)
 const ortanca = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)] ?? 0 }
 
-export type UniGirdi = { seviye: Seviye; konum: Konum; uniSlug: string; yil: number; tarz: Tarz; bolum?: Bolum | null }
+export type UniGirdi = { seviye: Seviye; konum: Konum; uniSlug: string; yil: number; bolum?: Bolum | null }
 export const uygunUniler = (unis: UniOzet[], seviye: Seviye, konum: Konum) => unis.filter(u => u.londra === (konum === 'londra') && u.ucret[seviye])
 
 /** Sağlık ek ücreti vizenin tüm süresi için ödenir: kurs + vizenin fazladan verdiği süre
@@ -56,9 +54,9 @@ export function uniHesapla(unis: UniOzet[], g: UniGirdi): Sonuc {
   if (bolum) [alt, orta, ust] = bolum.ucret
   else if (uni) [alt, orta, ust] = uni.ucret[g.seviye]!
   else if (uygun.length) { const o = uygun.map(u => u.ucret[g.seviye]![1]); alt = Math.min(...o); orta = ortanca(o); ust = Math.max(...o) }
-  // Yüksek lisans 12 ay sürer; foundation ve lisansta yaz tatili hariç ~9 ay
-  const ay = g.seviye === 'Master' ? 12 : 9
-  const aylik = YASAM_AYLIK[g.konum] * YASAM_TARZI[g.tarz]
+  // Konaklama ve yaşam: devletin öğrenci vizesi için belirlediği minimum (ayda, en fazla 9 ay)
+  const ay = VIZE_FON_AY
+  const aylik = YASAM_AYLIK[g.konum]
   const yasam = aylik * ay
   // Kurs süresi: foundation ~9 ay, yüksek lisans 12 ay, lisans yıl sayısı kadar
   const kursAy = g.seviye === 'Foundation Year' ? 9 : g.seviye === 'Master' ? 12 : sure * 12
@@ -71,7 +69,7 @@ export function uniHesapla(unis: UniOzet[], g: UniGirdi): Sonuc {
   }
   const kalemler: Kalem[] = [
     { ad: 'Okul ücreti (yıllık)', tutar: orta, not: ucretNotu() },
-    { ad: `Konaklama ve yaşam (${ay} ay)`, tutar: yasam, not: `Ayda yaklaşık ${sterlin(aylik)}` },
+    { ad: 'Konaklama ve yaşam', tutar: yasam, not: `Vize için devletin belirlediği minimum: ayda ${sterlin(aylik)} × ${ay} ay (${g.konum === 'londra' ? 'Londra' : 'Londra dışı'})` },
     { ad: 'Öğrenci vizesi', tutar: OGRENCI_VIZESI, not: 'Bir kez ödenir' },
     { ad: 'Sağlık ek ücreti (IHS)', tutar: ihs, not: `Vize süresinin tamamı (${vizeSuresi(kursAy)}) için başvuruda birlikte ödenir` },
     { ad: 'Uçak (gidiş-dönüş)', tutar: UCAK },
@@ -88,7 +86,7 @@ export function uniHesapla(unis: UniOzet[], g: UniGirdi): Sonuc {
       { ne: 'Depozito', zaman: 'Kabul geldikten sonra', tutar: depozito, not: 'Okula göre £2.000–£5.000; okul ücretinden düşülür' },
       { ne: 'Vize ve sağlık ücreti', zaman: 'Vize başvurusunda', tutar: OGRENCI_VIZESI + ihs },
       { ne: 'Kalan okul ücreti', zaman: 'Okula başlarken', tutar: Math.max(0, orta - depozito), not: 'Çoğu üniversite 2–3 taksit imkânı sunar' },
-      { ne: 'Yaşam gideri', zaman: 'Her ay', tutar: aylik, not: 'Kira, yemek, ulaşım, telefon' },
+      { ne: 'Konaklama ve yaşam', zaman: 'Her ay', tutar: aylik, not: 'Devletin vize için belirlediği aylık minimum' },
     ],
   }
 }

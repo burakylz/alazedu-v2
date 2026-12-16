@@ -17,14 +17,14 @@ const nav = fs.readFileSync(path.join(process.cwd(), 'app', 'partials.html'), 'u
 
 export default async function MaliyetSayfasi() {
   const unis = uniOzetleri(); const diller = dilOzetleri(); const kur = await sterlinKuru()
-  const lon = uniHesapla(unis, { seviye: 'Bachelor', konum: 'londra', uniSlug: '', yil: 3, tarz: 'orta' })
-  const dis = uniHesapla(unis, { seviye: 'Bachelor', konum: 'diger', uniSlug: '', yil: 3, tarz: 'orta' })
-  const yl = uniHesapla(unis, { seviye: 'Master', konum: 'diger', uniSlug: '', yil: 1, tarz: 'orta' })
+  const lon = uniHesapla(unis, { seviye: 'Bachelor', konum: 'londra', uniSlug: '', yil: 3 })
+  const dis = uniHesapla(unis, { seviye: 'Bachelor', konum: 'diger', uniSlug: '', yil: 3 })
+  const yl = uniHesapla(unis, { seviye: 'Master', konum: 'diger', uniSlug: '', yil: 1 })
   const dil = dilHesapla(diller, { sehir: 'Londra', okulSlug: '', hafta: 12, konak: 'aile' })
 
   const SSS: [string, string][] = [
     ["İngiltere'de üniversite okumak yılda ne kadar tutar?", `Lisans için ilk yıl, okul ücreti ve yaşam gideriyle birlikte Londra'da ortalama ${sterlin(lon.toplam)}, Londra dışında ortalama ${sterlin(dis.toplam)} civarındadır. Okul ücreti üniversiteye ve bölüme göre çok değişir; hesaplayıcıda kendi seçimine göre görebilirsin.`],
-    ["İngiltere'de yüksek lisans ne kadar tutar?", `Yüksek lisans çoğunlukla 1 yıldır. Londra dışında okul ücreti, 12 aylık yaşam gideri, vize ve sağlık ücretiyle birlikte ortalama ${sterlin(yl.toplam)} civarındadır.`],
+    ["İngiltere'de yüksek lisans ne kadar tutar?", `Yüksek lisans çoğunlukla 1 yıldır. Londra dışında okul ücreti, vize için gereken minimum yaşam parası, vize ve sağlık ücretiyle birlikte ortalama ${sterlin(yl.toplam)} civarındadır.`],
     ["Londra'da 3 aylık dil okulu ne kadar?", `Londra'da 12 haftalık genel İngilizce kursu, aile yanı konaklama, harcamalar, vize ve uçakla birlikte ortalama ${sterlin(dil.toplam)} civarındadır.`],
     ['Öğrenci vizesi ve sağlık ücreti ne kadar?', `Öğrenci vizesi başvuru ücreti ${sterlin(OGRENCI_VIZESI)}, sağlık ek ücreti (IHS) yıllık ${sterlin(IHS_YILLIK)}. IHS vizenin tüm süresi için başvuruda birlikte ödenir; vize, 12 aydan uzun kurslarda kurs bitiminden sonra 4 ay fazla verilir. Örneğin 3 yıllık lisans için vize 3 yıl 4 ay olur ve IHS ${sterlin(ihsHesapla(36))} tutar.`],
     ['Vize için bankada ne kadar para göstermek gerekir?', `Ödenmemiş ilk yıl okul ücretine ek olarak 9 aylık yaşam parası gösterilir: ayda Londra'da ${sterlin(YASAM_AYLIK.londra)}, Londra dışında ${sterlin(YASAM_AYLIK.diger)}. Para başvurudan önce en az 28 gün hesapta durmalıdır.`],

@@ -44,9 +44,9 @@ const [ust, alt] = html.split('<!--HIKAYE-->')
 /* Maliyet bandı: hesaplayıcıyla aynı formülden örnek rakamlar */
 const UNIS = uniOzetleri(), DILLER = dilOzetleri()
 const ORNEKLER: [string, string, string, number][] = [
-  ["Londra'da lisans", 'ilk yıl', '/maliyet?sv=l&konum=londra', uniHesapla(UNIS, { seviye: 'Bachelor', konum: 'londra', uniSlug: '', yil: 3, tarz: 'orta' }).toplam],
-  ['Foundation', 'Londra dışı, 1 yıl', '/maliyet?sv=f&konum=diger', uniHesapla(UNIS, { seviye: 'Foundation Year', konum: 'diger', uniSlug: '', yil: 1, tarz: 'orta' }).toplam],
-  ['Yüksek lisans', 'Londra dışı, 1 yıl', '/maliyet?sv=y&konum=diger', uniHesapla(UNIS, { seviye: 'Master', konum: 'diger', uniSlug: '', yil: 1, tarz: 'orta' }).toplam],
+  ["Londra'da lisans", 'ilk yıl', '/maliyet?sv=l&konum=londra', uniHesapla(UNIS, { seviye: 'Bachelor', konum: 'londra', uniSlug: '', yil: 3 }).toplam],
+  ['Foundation', 'Londra dışı, 1 yıl', '/maliyet?sv=f&konum=diger', uniHesapla(UNIS, { seviye: 'Foundation Year', konum: 'diger', uniSlug: '', yil: 1 }).toplam],
+  ['Yüksek lisans', 'Londra dışı, 1 yıl', '/maliyet?sv=y&konum=diger', uniHesapla(UNIS, { seviye: 'Master', konum: 'diger', uniSlug: '', yil: 1 }).toplam],
   ['Dil okulu', "Londra'da 12 hafta", '/maliyet?tur=dil&sehir=Londra&hafta=12', dilHesapla(DILLER, { sehir: 'Londra', okulSlug: '', hafta: 12, konak: 'aile' }).toplam],
 ]
 const ok = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'

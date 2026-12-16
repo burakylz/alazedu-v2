@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   SEVIYE, sterlin, lira, uniHesapla, dilHesapla, uygunUniler, YASAM_AYLIK, VIZE_FON_AY,
-  type UniOzet, type DilOzet, type Seviye, type Konum, type Tarz,
+  type UniOzet, type DilOzet, type Seviye, type Konum,
 } from './hesap'
 import type { Bolum } from './bolum'
 import BolumSec from './BolumSec'
@@ -32,7 +32,6 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
   const [konum, setKonum] = useState<Konum>('londra')
   const [uniSlug, setUniSlug] = useState('')
   const [yil, setYil] = useState(3)
-  const [tarz, setTarz] = useState<Tarz>('orta')
   const [bolum, setBolum] = useState<Bolum | null>(null)
   // Dil okulu
   const [sehir, setSehir] = useState('Londra')
@@ -50,7 +49,6 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
     if (q.get('konum') === 'diger') setKonum('diger')
     const u = unis.find(x => x.slug === q.get('uni')); if (u) { setUniSlug(u.slug); setKonum(u.londra ? 'londra' : 'diger') }
     if (q.get('yil') === '4') setYil(4)
-    const t = q.get('tarz'); if (t === 'ekonomik' || t === 'rahat') setTarz(t)
     const s = q.get('sehir'); if (s && diller.some(d => d.sehir === s)) setSehir(s)
     const ok = diller.find(d => d.slug === q.get('okul')); if (ok) { setSehir(ok.sehir); setOkulSlug(ok.slug) }
     const h = Number(q.get('hafta')); if (h >= 2 && h <= 48) setHafta(Math.round(h))
@@ -69,9 +67,9 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
   const sehirOkullari = diller.filter(d => d.sehir === sehir)
 
   const sonuc = useMemo(() => tur === 'uni'
-    ? uniHesapla(unis, { seviye, konum, uniSlug, yil, tarz, bolum })
+    ? uniHesapla(unis, { seviye, konum, uniSlug, yil, bolum })
     : dilHesapla(diller, { sehir, okulSlug, hafta, konak }),
-  [tur, unis, diller, seviye, konum, uniSlug, yil, tarz, bolum, sehir, okulSlug, hafta, konak])
+  [tur, unis, diller, seviye, konum, uniSlug, yil, bolum, sehir, okulSlug, hafta, konak])
 
   // Seçimleri adres çubuğuna yaz: bağlantı paylaşılınca aynı hesap açılır
   const sorgu = useMemo(() => {
@@ -81,14 +79,13 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
       if (uniSlug) p.set('uni', uniSlug)
       if (bolum) p.set('bolum', bolum.ad)
       if (seviye === 'Bachelor' && yil === 4) p.set('yil', '4')
-      if (tarz !== 'orta') p.set('tarz', tarz)
     } else {
       p.set('tur', 'dil'); p.set('sehir', sehir); p.set('hafta', String(hafta))
       if (okulSlug) p.set('okul', okulSlug)
       if (konak === 'yurt') p.set('konak', 'yurt')
     }
     return p.toString()
-  }, [tur, seviye, konum, uniSlug, yil, tarz, bolum, sehir, hafta, okulSlug, konak])
+  }, [tur, seviye, konum, uniSlug, yil, bolum, sehir, hafta, okulSlug, konak])
   useEffect(() => {
     if (!hazir) return
     const p = new URLSearchParams(sorgu); if (kaynak) p.set('k', kaynak)
@@ -120,10 +117,6 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
             </select>
           </div>
           <BolumSec key={`${seviye}-${konum}-${uniSlug}`} seviye={seviye} konum={konum} uniSlug={uniSlug} deger={bolum} degis={setBolum} />
-          <div>
-            <Secim ad="Yaşam tarzı" deger={tarz} degis={setTarz} secenekler={[['ekonomik', 'Ekonomik'], ['orta', 'Orta'], ['rahat', 'Rahat']]} />
-            <p className="hes-ipucu">Ekonomik: paylaşımlı ev, evde yemek. Rahat: tek kişilik stüdyo, sık dışarıda yemek ve gezi.</p>
-          </div>
         </>) : (<>
           <div className="hes-alan">
             <label htmlFor="hes-sehir">Şehir</label>
@@ -200,7 +193,7 @@ export default function Hesaplayici({ unis, diller, kur }: { unis: UniOzet[]; di
             ))}
           </ol>
         </div>
-        <p className="hes-not">Rakamlar yaklaşıktır. Okul ücretleri sitemizdeki güncel listelerden, vize ve sağlık ücretleri Aralık 2026 rakamlarından gelir; konaklama ve harcamalar ortalama tahmindir. Burs ve indirimler dahil değildir. Kesin tutarı görüşmede birlikte netleştiririz.</p>
+        <p className="hes-not">Rakamlar yaklaşıktır. Okul ücretleri sitemizdeki güncel listelerden, vize, sağlık ücreti ve üniversitede konaklama-yaşam tutarı devletin Aralık 2026 rakamlarından gelir; dil okulunda konaklama ve harcamalar ortalama tahmindir. Burs ve indirimler dahil değildir. Kesin tutarı görüşmede birlikte netleştiririz.</p>
       </div>
     </div>
   )
