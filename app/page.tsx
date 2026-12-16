@@ -51,7 +51,7 @@ const ORNEKLER: [string, string, string, number][] = [
 ]
 const ok = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 const maliyetBandi = (kur: number | null) => `<section class="mband" aria-labelledby="mband-h"><div class="wrap"><div class="mband-in">
-  <div class="mband-txt"><span class="mband-eb">Maliyet hesaplayıcı</span><h2 id="mband-h">İngiltere&#39;de okumak ne kadar tutar?</h2><p>Okul ücreti, konaklama, vize ve uçak dahil${kur ? ', TL karşılığıyla' : ''}. Kendi planını 30 saniyede hesapla.</p><a class="mband-btn" href="/maliyet">Hesaplamaya başla ${ok}</a></div>
+  <div class="mband-txt"><span class="mband-eb">Maliyet hesaplayıcı</span><h2 id="mband-h">İngiltere&#39;de okumanın sana toplam maliyeti ne kadar olacak?</h2><p>Okul ücreti, konaklama, vize ve uçak dahil${kur ? ', TL karşılığıyla' : ''}. Kendi planını 30 saniyede hesapla.</p><a class="mband-btn" href="/maliyet">Hesaplamaya başla ${ok}</a></div>
   <ul class="mband-ornek">${ORNEKLER.map(([ad, alt, href, t]) => `<li><a href="${href}"><span class="mo-ad">${ad}</span><span class="mo-alt">${alt}</span><b>${sterlin(t)}</b>${kur ? `<span class="mo-tl">≈ ${lira(t * kur)}</span>` : ''}</a></li>`).join('')}</ul>
 </div></div></section>`
 
